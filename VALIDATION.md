@@ -1,4 +1,4 @@
-# Version 2.1 validation
+# Version 2.3 validation
 
 Updated 28 November 2026. This revision incorporates the final paper and the completed 185-group model-gradient replay. It does not rerun GPU computation or training.
 
@@ -20,17 +20,17 @@ Current outputs: `evidence/paper-v2/verification.json` and `claims.json`. The or
 
 ## Rendering and interaction
 
-- Three reading pages: article, supporting notes and sources. The previous companion URL forwards to the guide in the supporting notes.
+- Article with an inline reference list and an optional methods page. The old sources and companion URLs redirect to their new destinations.
 - Seven numbered main figures, each with desktop/mobile SVG and PDF exports. Three conceptual diagrams also have editable Excalidraw scenes.
 - Browser checks at 360, 390, 768 and 1440 pixels: no document overflow, missing images, failed requests, runtime errors or unresolved math.
 - Calculator presets, stabilizer, sliders and keyboard controls checked.
 - Every recorded mixed group can be inspected; all 185 plotted groups match their embedded numerical records.
-- Assignment swap checked with mouse and keyboard. Its invariant statistics remain fixed.
+- Assignment swap checked with mouse and keyboard. Both assignments are visible together by default, with stacked panels on phones. Solution identities and score gradients stay fixed while the penalty labels move; invariant statistics remain fixed.
 - Replay selector checked for learned, length and all 32 stored permutations.
 - No-JavaScript, reduced-motion, print, local-file and repository-subpath reading checked.
 - Original and added conceptual/empirical figures were visually inspected in desktop and mobile screenshots. Scientific plots remain quantitative rather than hand-drawn.
 - The self-contained Overleaf figure ZIP compiled with pdfLaTeX to eight pages, without missing files or overfull-box warnings. All pages were rendered and inspected.
-- Relative links, downloadable figures, bibliography and math assets passed the local link checker.
+- Relative links, legacy redirects, bibliography and math assets passed the local link checker. The article has no figure-download catalogue, raw-data links or BibTeX download link; its copyable citation is collapsed by default.
 
 Browser reports and screenshots live in `.preview/`; they are not needed by the deployed site. Original paper figures and the adapted blog figures are both available.
 

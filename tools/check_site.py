@@ -22,7 +22,7 @@ def check(root=ROOT):
             assert parsed.find(id=unquote(parts.fragment)), (dest.name, parts.fragment)
         checked += 1
 
-    for name in ['index','evidence','sources']:
+    for name in ['index','evidence']:
         source = root / (name+'.html')
         content = source.read_text(encoding='utf-8')
         assert '\u00e2\u20ac' not in content and '\ufffd' not in content and 'MATHRENDERTOKEN' not in content and '<!-- FIGURE:' not in content
@@ -42,7 +42,11 @@ def check(root=ROOT):
             assert not soup.select('.figure-downloads')
             assert not soup.select('a[href="companion.html"]')
             assert 'anonymous.4open.science' not in content
-            assert soup.select_one('.resources')
+            assert not soup.select_one('.resources')
+            assert soup.select_one('#references')
+            assert not soup.select('a[href="sources.html"], a[href="citation.bib"], a[href="article.md"]')
+            assert 'Visual and editorial references' not in content and 'Reusable figures' not in content
+            assert soup.select_one('#cite details summary')
             assert [f.get_text().split(' ')[1] for f in soup.select('figure > .figure-label')]==[str(i) for i in range(1,8)]
             assert len(soup.select('.katex'))>12 and not soup.select('.katex-error')
             assert len(soup.select('aside.margin-note'))==3
@@ -60,11 +64,12 @@ def check(root=ROOT):
                 assert not canon
         for script in soup.select('script[src]'):
             assert not urlsplit(script['src']).scheme, 'Unexpected runtime external script'
+    assert 'index.html#references' in (root/'sources.html').read_text(encoding='utf-8')
     assert 'evidence.html#try-it' in (root/'companion.html').read_text(encoding='utf-8')
     for css in (root/'assets').rglob('*.css'):
         for ref in re.findall(r'url\([\s\'"]*([^\)\'"\s]+)',css.read_text(encoding='utf-8')):
             target(css,ref)
-    print(f'Site check PASS: three reading pages, legacy redirect, seven figures, local math, metadata, {checked} links/assets.')
+    print(f'Site check PASS: article and methods page, legacy redirects, seven figures, local math, metadata, {checked} links/assets.')
     return checked
 
 if __name__=='__main__':

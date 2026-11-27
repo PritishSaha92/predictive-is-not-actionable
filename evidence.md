@@ -1,8 +1,6 @@
-# Evidence and reproduction scope
+# Methods and data
 
-This article combines an exact mathematical illustration with a retrospective audit of one completed training seed. Its evidence does not come from one interchangeable dataset. This page identifies the cohorts, metric definitions, and reproduction limits so that the main narrative can remain readable.
-
-The bundled [verification report](evidence/verification_report.md), [claim map](evidence/claim_map.json), and [input hashes](evidence/input_hashes.json) document the original audit snapshot. The [accompanying code](https://github.com/PritishSaha92/grpo-reward-shaping) provides the reusable reward/advantage audit. Reproducing summaries from stored distances is different from extracting those distances again from model weights and tokens.
+These notes give the sample definitions, calculations and experimental details behind the article. The [research repository](https://github.com/PritishSaha92/grpo-reward-shaping) contains the code, numerical records and verification reports.
 
 ## Historical task comparison {#performance}
 
@@ -59,7 +57,7 @@ The completed replay covers every mixed group in the saved test sample: **185 gr
 
 Learned and length residual norms are respectively 17.4828% and 22.3424% of the binary norm. Their residual cosine is -0.002558. The learned residual's cosine with the binary gradient is -0.077740: orthogonality in advantage space does not imply orthogonality after applying completion gradients.
 
-The [summary](evidence/paper-v2/replay_summary.json), [32-draw ledger](evidence/paper-v2/permutation_draws.csv) and [aggregate result](evidence/paper-v2/replay_result.json) retain full precision. Every plotted gray point comes from that ledger. The full [reproduction package](evidence/paper-v2/paper-evidence.zip) includes protocols, estimator, input manifests, validation and analysis scripts.
+The repository retains the full-precision summary, 32-draw ledger and aggregate result. Every plotted gray point comes from that ledger. The full [reproduction package](evidence/paper-v2/paper-evidence.zip) includes protocols, estimator, input manifests, validation and analysis scripts.
 
 ### Exact reference and sampled draws
 
@@ -126,7 +124,7 @@ Prompt identities are aligned, but the count and parsed-answer distributions dif
 
 [Download the final paper](assets/paper/grpo-reward-shaping.pdf), [complete scientific evidence](evidence/paper-v2/paper-evidence.zip), or [bibliography](evidence/paper-v2/paper-references.bib). The [public code repository](https://github.com/PritishSaha92/grpo-reward-shaping) is the research artifact; this website supplies the narrative and interactive illustrations.
 
-The [original CPU verification report](evidence/verification_report.md) and [original claim map](evidence/claim_map.json) describe the first audit snapshot, including its then-recorded-only replay. The [version 2 verification](evidence/paper-v2/verification.json) and [current claim map](evidence/paper-v2/claims.json) cover this revision. The original records remain unchanged. Website checks recompute arithmetic from saved outputs; they do not rerun a GPU experiment.
+The original CPU verification report and original claim map describe the first audit snapshot, including its then-recorded-only replay. The version 2 verification and current claim map cover this revision. The original records remain unchanged. Website checks recompute arithmetic from saved outputs; they do not rerun a GPU experiment.
 
 ## Direct comparisons and prompt weighting {#pooling}
 
@@ -148,7 +146,7 @@ The first term measures within-group change; the second measures prompt reweight
 
 ![Energy split from the paper](assets/paper/figures/energy_accounting.svg)
 
-[Original vector PDF](assets/paper/figures/energy_accounting.pdf). The raw six-row table is [geometry.csv](evidence/paper-v2/geometry.csv).
+[Original vector PDF](assets/paper/figures/energy_accounting.pdf). The raw six-row table is geometry.csv.
 
 ### Learned versus length assignment
 
@@ -156,7 +154,7 @@ Direct standardized shaped-advantage cosine is 0.968444; direct within-group res
 
 Among the 132 groups with at least two incorrect completions, learned energy quartiles are approximately [1.05%, 3.05%, 7.46%], and length quartiles [0.34%, 1.32%, 4.04%]. Their maxima are 35.51% and 49.15%. The distributions retain constant scores within this eligible subset. Across all mixed groups, the median coefficient-independent cosine floors are 0.9519 and 0.9731. These post-hoc identities and descriptive comparisons add no significance tests.
 
-[Per-group ledger](evidence/paper-v2/per_group.csv) · [Complete assignment summary](evidence/paper-v2/assignment_summary.json)
+Per-group ledger · Complete assignment summary
 
 ## What the distance head learned {#objective}
 
@@ -175,11 +173,6 @@ For a correct anchor \(a\), the positive distance \(\mathcal D_a^+\) is to the n
 A lone correct anchor uses positive distance zero. Negative examples are padded with duplicates to the configured count of 16. Negative distances are logits without a further temperature division. Included anchor losses are averaged and weighted by 0.01. Latents, labels and pair selection are detached; gradients reach the projection and metric head. Uniform-outcome groups are skipped.
 
 This describes recovered historical source, including commit 2ebc58a. Recovering that source does not prove the exact executed snapshot or a correct optimizer lifecycle. The objective supervises correct-versus-incorrect separation; it does not label which failure is a better direction for learning. Appendix D of the paper records architecture, selection and provenance in detail.
-
-## Reusable figures {#figures}
-
-The blog adapts the paper's analytic intervention figure, conditional energy distributions and model-gradient figure. Original paper PDFs and SVGs accompany the adapted figures. Conceptual diagrams have editable Excalidraw sources. [Download the Overleaf figure bundle](assets/paper/blog-figures-overleaf.zip): a small LaTeX document with vector figures and captions, ready to upload and compile. This is a figure collection, not a replacement manuscript.
-
 
 ## Trying the calculation on your own records {#try-it}
 

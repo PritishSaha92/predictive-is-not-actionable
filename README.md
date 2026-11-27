@@ -2,13 +2,13 @@
 
 An illustrated research note by Pritish Saha, accompanying **What Survives Group Normalization? A Credit-Assignment Audit of Reward Shaping in GRPO**.
 
-Open `index.html` directly, or serve the folder. The finished site needs no API, GPU, build server or runtime CDN. Version 2.1 follows the final paper through outcome separation, surviving advantage variation, assignment-sensitive gradients, and the complete 185-group replay.
+Open `index.html` directly, or serve the folder. The finished site needs no API, GPU, build server or runtime CDN. Version 2.3 follows the final paper through outcome separation, surviving advantage variation, assignment-sensitive gradients, and the complete 185-group replay.
 
 ## Read and explore
 
-- Eight short sections, with optional technical detail and a separate evidence page.
+- Eight short sections, paper references at the end, and optional methods notes.
 - Seven figure families with desktop/mobile SVG and PDF exports; three editable Excalidraw diagrams.
-- Reward-normalization calculator with guided playback, animated penalty-assignment example, 185-group record inspector and selectable measured plots for all 32 shuffles.
+- Reward-normalization calculator with guided playback, side-by-side penalty-assignment example with a reader-controlled swap, 185-group record inspector and selectable measured plots for all 32 shuffles.
 - Locally rendered LaTeX equations, HTML/MathML, local fonts, static fallbacks and print styles.
 - Final paper PDF, complete scientific evidence archive, CPU companion, and a self-contained Overleaf figure collection.
 
@@ -26,17 +26,10 @@ Visit `http://127.0.0.1:8080/`. Stop with Ctrl+C. The server listens only on loc
 
 Use the contents of `release/grpo-mechanism-audit.zip` as the new website repository. **Do not push the research working directory**: its `analysis/` folder contains private working material and large experiment files. The release ZIP uses an explicit allowlist.
 
-1. Choose the actual hosting URL and publication date. Before publication, the byline correctly says “Prepared”; no live canonical URL is claimed. Set the final metadata with:
-
-   ```sh
-   python tools/prepare_release.py --url https://YOUR-SITE/YOUR-PATH/ --date YYYY-MM-DD
-   ```
-
-   Substitute the real values. This refreshes the byline, canonical URL, citation and release ZIP. It does not publish anything.
-
-2. Extract the ZIP into a new repository, preserving `index.html`, `.nojekyll`, `assets/`, `evidence/`, `companion/` and their relative paths. Commit and push manually.
-3. For GitHub Pages, publish the branch root. Alternatively copy the extracted site under a path on an existing static website. No server-side build is required.
-4. After hosting, test the calculator, assignment swap, both record selectors, an equation, paper/figure downloads and citation URL at the public address.
+1. The canonical URL is already set to `https://pritishsaha92.github.io/predictive-is-not-actionable/`. The byline records the revision date; the original publication date has not been invented.
+2. The checked release is also copied into the existing Git repository at `release/ready-to-push-v2.0`. Its folder name is retained, but its contents are version 2.3. Review, commit and push those changes manually. The ZIP contains the same site files.
+3. For GitHub Pages, publish the branch root. No server-side build is required.
+4. After pushing, test the calculator, assignment swap, both record selectors, an equation, paper/figure downloads and citation URL at the public address.
 
 Once the blog is live, its URL can be added to the research repository README and optionally the paper. A local change does not refresh an anonymous repository: push the source repository, then verify the anonymous service's current snapshot.
 
@@ -59,7 +52,7 @@ Math uses `\(...\)` and `\[...\]`, rendered locally by bundled KaTeX. Figure dat
 | Path | Contents |
 |---|---|
 | `index.html`, `article.md` | Article and editable source |
-| `evidence.html`, `sources.html` | Cohorts, methods, limitations and attribution |
+| `evidence.html` | Cohorts, methods and experimental details |
 | `companion/` | Generic grouped-reward CPU tool; guide is in supporting notes |
 | `assets/diagrams/` | Desktop/mobile figures and editable scenes |
 | `assets/paper/` | Final manuscript, original paper figure exports and Overleaf collection |
@@ -95,8 +88,10 @@ The learned squared residual norm is 1.0824 times its exact permutation expectat
 
 The work began in Pritish Saha's bachelor's thesis under Prof. Pawan Goyal at IIT Kharagpur. `citation.bib` cites the blog; the manuscript and its bibliography are separately available. Original code is MIT licensed. Text and original figures are copyright 2026 Pritish Saha; the code license does not relicense other research artifacts. See `LICENSE` and `THIRD_PARTY_NOTICES.md`.
 
-## Reading-page refinement (version 2.1)
+## Reading-page refinement (version 2.3)
 
-Paper and Code are the opening links. Figure downloads are consolidated under a collapsed Figures, data and code section at the end. The CPU guide is part of the supporting notes; companion.html forwards old links there. Playback is reader-initiated, pauses offscreen or in a hidden tab, and respects reduced-motion preferences. The seven scientific figures are unchanged; the replay plots now highlight recorded assignments without sampling new values. All visible research-code links use the public GitHub repository.
+Paper and Code are the opening links. References sit below the article; citation text expands on request. Methods and data are available through contextual links and the footer. The old sources and companion URLs forward to the reference list and methods guide respectively. Figure exports, numerical inputs and editable sources remain in the repository without download lists on the reading page.
 
-The established hosting path is https://pritishsaha92.github.io/predictive-is-not-actionable/. The URL was verified publicly accessible on 28 November 2026. The revision date and canonical citation URL are configured; no original publication date is invented.
+Playback is reader-initiated, pauses offscreen or in a hidden tab, and respects reduced-motion preferences. The assignment comparison keeps both arrangements visible; the replay plots highlight recorded assignments without sampling new values.
+
+The hosting path is https://pritishsaha92.github.io/predictive-is-not-actionable/. Revision metadata is configured; deployment remains a manual push. Software and font license notices are retained.

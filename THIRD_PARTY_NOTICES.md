@@ -2,7 +2,7 @@
 
 ## Original material
 
-The article, explanatory diagrams, calculator, and group inspector were made for this note. The page's warm background, typography, margin notes, and source/export approach build on Pritish Saha's Muse serving notebook. External blogs informed presentation choices; their figures, prose, and interaction code are not copied into this release. Those references are credited in `sources.html`.
+The article, explanatory diagrams, calculator, and group inspector were made for this note. The page's warm background, typography, margin notes, and source/export approach build on Pritish Saha's Muse serving notebook. External blogs informed presentation choices; their figures, prose, and interaction code are not copied into this release.
 
 The MIT license in `LICENSE` applies to original site, build, and companion code. Article text and original diagrams are copyright 2026 Pritish Saha. Historical research artifacts, numerical records, and estimator snapshots are provided with source paths, hashes, and scope in `evidence/input_hashes.json`; the site code license does not replace any rights or attribution belonging to their original authors or sources. The research is credited to LaViDA at IIT Kharagpur under Prof. Pawan Goyal.
 

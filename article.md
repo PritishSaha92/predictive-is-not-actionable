@@ -192,7 +192,7 @@ A zero expected vector gives zero expected dot product with a fixed direction, *
 
 ## What actually trained {#trainability}
 
-The learned head has its own interface to check. GRPO detaches advantages: they weight policy log-probabilities but do not send gradients back through the reward. The distance head therefore used a separate contrastive auxiliary. Correct anchors were pulled toward another correct solution and away from incorrect negatives, with detached latent inputs. Its exact objective is on the [evidence page](evidence.html#objective).
+The learned head has its own interface to check. GRPO detaches advantages: they weight policy log-probabilities but do not send gradients back through the reward. The distance head therefore used a separate contrastive auxiliary. Correct anchors were pulled toward another correct solution and away from incorrect negatives, with detached latent inputs. Its exact objective is in the [methods notes](evidence.html#objective).
 
 <!-- FIGURE:gradient-path -->
 

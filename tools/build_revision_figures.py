@@ -42,19 +42,37 @@ def distributions(mobile):
     save(fig,'advantage-novelty',mobile)
 
 def assignment(mobile):
-    w=440 if mobile else 880;h=670 if mobile else 400
-    d=Drawing('assignment-static'+('-mobile' if mobile else ''),w,h,'Same statistics, different assignment','Two incorrect solutions swap penalties. Advantage geometry stays fixed; a synthetic residual gradient reverses.')
-    d.text(20,15,'Keep the solutions. Swap the penalties.',21)
-    d.text(20,48,'Illustration · fixed two-dimensional score gradients',14,GRAY)
-    for j,(title,pen,adv,vec) in enumerate([('Original assignment','[1, 3]','[-1, -5] / √11','S = (0.151, -0.151)'),('Swap the two failures','[3, 1]','[-5, -1] / √11','S = (-0.151, 0.151)')]):
-        x=20 if mobile else 20+j*440;y=90+j*245 if mobile else 90
-        d.rect(x,y,400,220);d.text(x+18,y+16,title,20,GREEN)
-        d.text(x+18,y+53,'Wrong-solution penalties: '+pen,17)
-        d.text(x+18,y+86,'Their advantages: '+adv,17)
-        d.text(x+18,y+126,vec,19,BLUE)
-        d.text(x+18,y+164,'h₃ = (1, 0), h₄ = (0, 1); N = 4',15,GRAY)
-    d.text(20,h-65,'Both: cosine 0.9045 · energy 18.18%',18,GREEN)
-    d.text(20,h-35,'Same credit geometry; opposite residual gradients.',16,GRAY)
+    w=460 if mobile else 920;h=1390 if mobile else 790
+    d=Drawing('assignment-static'+('-mobile' if mobile else ''),w,h,'Same penalties. Different assignments.','The same four solutions retain their positions. Penalties 1 and 3 swap between the failures, preserving advantage geometry while reversing the synthetic residual gradient.')
+    d.text(20,8 if mobile else 12,'Same penalties.\nDifferent assignments.' if mobile else 'Same penalties. Different assignments.',23)
+    d.text(20,73 if mobile else 48,'Illustration · fixed solutions and score gradients',16,GRAY)
+    for j,title in enumerate(['Original assignment','Penalties swapped']):
+        x=20 if mobile else 20+j*460;y=110+j*580 if mobile else 90
+        d.rect(x,y,420,560);d.text(x+18,y+12,title,22,GREEN)
+        for i in range(4):
+            cx=x+16+(i%2)*202;cy=y+55+(i//2)*100
+            d.rect(cx,cy,186,84 if i<2 else 152,fill='#f0f4ed' if i<2 else '#fbf0e8' if i==2 else '#edf3fa')
+            d.text(cx+12,cy+8,f'y{i+1}  '+('correct' if i<2 else 'incorrect'),18)
+            if i<2:d.text(cx+12,cy+38,'Advantage 0.905\nResidual 0',15,GRAY)
+            else:
+                penalty=([1,3] if j==0 else [3,1])[i-2]
+                adv=(1 if penalty==1 else 5)/math.sqrt(11)
+                res=(2 if penalty==1 else -2)/math.sqrt(11)
+                d.text(cx+12,cy+43,f'Penalty  {penalty}',21,ORANGE)
+                d.text(cx+12,cy+82,f'Advantage  {-adv:.3f}\nResidual  {res:+.3f}',16)
+                d.line(cx+93,cy+154,cx+93,cy+176,color=GRAY,arrow=True)
+                d.text(cx+93,cy+183,'h₃ = (1, 0) →' if i==2 else 'h₄ = (0, 1) ↑',16,BLUE,'middle')
+        d.text(x+210,y+375,'Weight the fixed directions, then add',16,GRAY,'middle')
+        ox=x+210;oy=y+455;sign=1 if j==0 else -1
+        d.line(ox-90,oy,ox+90,oy,color='#ccd3c8');d.line(ox,oy-58,ox,oy+58,color='#ccd3c8')
+        d.text(ox+88,oy+4,'θ₁',13,GRAY);d.text(ox+8,oy-60,'θ₂',13,GRAY)
+        d.line(ox,oy,ox+sign*43,oy+sign*43,color=GREEN,arrow=True,width=3)
+        d.text(ox,y+527,f'S = ({sign*.1507557:.3f}, {-sign*.1507557:.3f})',18,GREEN,'middle')
+    bottom=1280 if mobile else 680
+    d.text(20,bottom,'Unchanged',19,GREEN)
+    d.text(20,bottom+28,'Cosine 0.9045 · energy 18.18% · change 43.70%',16)
+    d.text(20,bottom+59,'Changed: which failure receives credit.',17)
+    d.text(20,bottom+87,'Opposite residual gradients in this toy example; N = 4.',14,GRAY)
     d.save()
 
 def replay(mobile):
