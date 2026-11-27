@@ -32,7 +32,10 @@ def main():
     opportunity=[x for x in rows if x['opportunity']=='True'];assert len(opportunity)==132
     a=load('assignment_summary.json')['normalizations']['std']
     for subset,key in [(rows,'all_mixed'),(opportunity,'at_least_two_incorrect')]:
-        for rule in ['learned','length']:close(np.median([float(x[rule+'_energy']) for x in subset]),a['cohorts'][key][rule+'_energy']['median'])
+        for rule in ['learned','length']:
+            values=[float(x[rule+'_energy']) for x in subset]
+            for label,quantile in [('q1',.25),('median',.5),('q3',.75)]:
+                close(np.quantile(values,quantile),a['cohorts'][key][rule+'_energy'][label])
     for row in csv.DictReader((E/'geometry.csv').open()):
         c,rho,D,eng,within,weight=[float(row[x]) for x in ['c','rho','D','E','E_within','E_weight']]
         close(D**2,1+rho*rho-2*rho*c);close(eng,within+weight)

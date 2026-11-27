@@ -1,6 +1,6 @@
 {
   "name": "grpo-mechanism-audit",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "description": "A visual audit of latent reward shaping in GRPO",
   "scripts": {
     "build": "python tools/build_figures.py && python tools/package_figures.py && python tools/build_site.py",

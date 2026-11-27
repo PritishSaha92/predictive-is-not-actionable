@@ -11,3 +11,16 @@
 @media(max-width:600px){.article figure picture img{aspect-ratio:var(--mobile-aspect)}}
 
 .article img{max-width:100%;height:auto}.article pre{max-width:100%;overflow-x:auto}.article :not(pre)>code{overflow-wrap:anywhere}
+
+/* The opening questions are separate tests, not stages in a causal pipeline. */
+.research-overview{margin:0 0 40px;padding:20px 0 4px;border-block:1px solid var(--line)}
+.research-overview .overview-intro{font:16px/1.65 var(--serif);margin:0 0 16px}
+.research-overview dl{margin:0}
+.research-overview dl>div{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.35fr);gap:26px;padding:15px 0;border-top:1px solid var(--line)}
+.research-overview dt{font:600 15px/1.6 var(--sans);color:var(--green)}
+.research-overview dd{margin:0;font:15px/1.7 var(--sans);color:var(--muted)}
+.research-overview .overview-links{font:13px/1.6 var(--sans);margin:12px 0 16px}
+.article figure:has(+.visual-takeaway){margin-bottom:16px}
+.article .visual-takeaway{font:500 17px/1.7 var(--sans);color:var(--green);margin:0 0 32px}
+@media(max-width:600px){.research-overview dl>div{grid-template-columns:1fr;gap:6px;padding:15px 0}.research-overview{padding-top:16px}.article .visual-takeaway{font-size:16px}}
+@media print{.research-overview{break-inside:avoid}.research-overview dt,.research-overview dd{font-size:10pt}.article .visual-takeaway{font-size:10pt}}

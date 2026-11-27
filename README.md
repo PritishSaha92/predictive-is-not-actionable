@@ -2,7 +2,7 @@
 
 An illustrated research note by Pritish Saha, accompanying **What Survives Group Normalization? A Credit-Assignment Audit of Reward Shaping in GRPO**.
 
-Open `index.html` directly, or serve the folder. The finished site needs no API, GPU, build server or runtime CDN. Version 2.4 follows the final paper through outcome separation, surviving advantage variation, assignment-sensitive gradients, and the complete 185-group replay.
+Open `index.html` directly, or serve the folder. The finished site needs no API, GPU, build server or runtime CDN. Version 2.5 follows the final paper through outcome separation, surviving advantage variation, assignment-sensitive gradients, and the complete 185-group replay.
 
 ## Read and explore
 
@@ -27,7 +27,7 @@ Visit `http://127.0.0.1:8080/`. Stop with Ctrl+C. The server listens only on loc
 Use the contents of `release/grpo-mechanism-audit.zip` as the new website repository. **Do not push the research working directory**: its `analysis/` folder contains private working material and large experiment files. The release ZIP uses an explicit allowlist.
 
 1. The canonical URL is already set to `https://pritishsaha92.github.io/predictive-is-not-actionable/`. The byline records the revision date; the original publication date has not been invented.
-2. The checked release is also copied into the existing Git repository at `release/ready-to-push-v2.0`. Its folder name is retained, but its contents are version 2.4. Review, commit and push those changes manually. The ZIP contains the same site files.
+2. The checked release is also copied into the existing Git repository at `release/ready-to-push-v2.0`. Its folder name is retained, but its contents are version 2.5. Review, commit and push those changes manually. The ZIP contains the same site files.
 3. For GitHub Pages, publish the branch root. No server-side build is required.
 4. After pushing, test the calculator, assignment swap, both record selectors, an equation, paper/figure downloads and citation URL at the public address.
 

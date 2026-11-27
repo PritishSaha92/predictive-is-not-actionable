@@ -152,7 +152,7 @@ The first term measures within-group change; the second measures prompt reweight
 
 Direct standardized shaped-advantage cosine is 0.968444; direct within-group residual cosine is 0.230343. Residuals are constructed per prompt before concatenation. There are 131 defined per-group residual cosines; 54 are undefined (53 single-incorrect groups and one with constant length). No undefined case is assigned a zero cosine.
 
-Among the 132 groups with at least two incorrect completions, learned energy quartiles are approximately [1.05%, 3.05%, 7.46%], and length quartiles [0.34%, 1.32%, 4.04%]. Their maxima are 35.51% and 49.15%. The distributions retain constant scores within this eligible subset. Across all mixed groups, the median coefficient-independent cosine floors are 0.9519 and 0.9731. These post-hoc identities and descriptive comparisons add no significance tests.
+Among the 132 groups with at least two incorrect completions, learned energy quartiles are approximately [1.05%, 3.05%, 7.46%], and length quartiles [0.34%, 1.32%, 4.62%]. Their maxima are 35.51% and 49.15%. The distributions retain constant scores within this eligible subset. Across all mixed groups, the median coefficient-independent cosine floors are 0.9519 and 0.9731. These post-hoc identities and descriptive comparisons add no significance tests.
 
 Per-group ledger · Complete assignment summary
 

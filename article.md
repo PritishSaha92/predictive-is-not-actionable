@@ -1,7 +1,11 @@
-<div class="opening-note" markdown="1">
-**The short version.** A score can separate right answers from wrong ones while adding little new direction after GRPO normalizes rewards. Even when it adds a new direction, the usual advantage statistics cannot tell whether credit went to the right completions. This note follows both questions through the calculation and a fixed-checkpoint gradient replay.
-
-[Paper](assets/paper/grpo-reward-shaping.pdf) · [Code](https://github.com/PritishSaha92/grpo-reward-shaping)
+<div class="research-overview" role="region" aria-label="Three research questions">
+<p class="overview-intro">Three questions guide this investigation. Each needs different evidence.</p>
+<dl>
+<div><dt>Does the score distinguish correct answers?</dt><dd>It separated outcomes in a diagnostic that used known correct solutions as references.</dd></div>
+<div><dt>What changes after normalization?</dt><dd>The algebra identifies surviving variation; the audit measures its effect on advantages and gradients.</dd></div>
+<div><dt>Does that assignment improve learning?</dt><dd>This remains open. The replay measures gradients; testing learning requires further training and evaluation.</dd></div>
+</dl>
+<p class="overview-links"><a href="assets/paper/grpo-reward-shaping.pdf">Paper</a> &middot; <a href="https://github.com/PritishSaha92/grpo-reward-shaping">Code</a></p>
 </div>
 
 ## A score that worked, a result that didn't improve {#result}
@@ -18,7 +22,7 @@ The score could distinguish outcomes. In a later diagnostic, its pooled AUROC wa
 
 <p class="table-note">500 MATH-500 prompts, eight completions each; one training seed per method. Learned shaping minus GRPO: −1.03 percentage points, with a paired-prompt-bootstrap 95% interval of [−4.35, +2.30]. This interval describes evaluation-prompt uncertainty, not variation across training seeds. The nearest-expert method also changes the reference pool and training route. <a href="evidence.html#performance">Comparison details</a>.</p>
 
-The original evaluation and reporting rule were fixed before seeing the result. The mechanism analysis came afterward. It led me to separate three questions: **does the score predict correctness, does it change normalized credit, and does that assignment help learning?** Each needs different evidence.
+The original evaluation and reporting rule were fixed before seeing the result. The mechanism analysis came afterward, as I followed the score from rewards to advantages and then to gradients.
 
 The first diagnostic also used correctness labels to select reference solutions. That is what “oracle-conditioned” means here: it was not a label-free scorer ready to choose an answer at inference time. The more useful question was what the score added once binary correctness was already available.
 
@@ -53,9 +57,11 @@ A_i=\frac{R_i-\bar R}{\operatorname{sd}_{\rm pop}(R)+\epsilon}.
 
 Start with four solutions, \(R=[1,1,0,0]\), and temporarily set \(\epsilon=0\). Their advantages are \([1,1,-1,-1]\). Penalize the two failures equally, producing rewards \([1,1,-2,-2]\). Both the mean and standard deviation change. The normalized advantages are still \([1,1,-1,-1]\).
 
-The larger reward gap has added no new distinction. Now make the penalties unequal: \([1,1,-1,-3]\). The advantages become \([3,3,-1,-5]/\sqrt{11}\). One failure receives less negative credit than the other.
+Now make the penalties unequal: \([1,1,-1,-3]\). The advantages become \([3,3,-1,-5]/\sqrt{11}\). One failure receives less negative credit than the other.
 
 <!-- FIGURE:normalization -->
+
+<p class="visual-takeaway">With equal penalties and ideal standardization, the reward gap grows while normalized credit stays the same.</p>
 
 That small example extends to any additive shaping vector \(g\). Write \(p=\bar R\), and let \(\mu_r(g)\) be its mean among completions with outcome \(r\). Then
 
@@ -133,6 +139,8 @@ If we only subtract the mean, the story gains another component: prompt reweight
 There is a stronger reason not to judge a score by these angles alone. Swap the penalties between two incorrect completions. Their class mean and spread stay fixed. So do the advantage norm, cosine with binary rewards, relative change and both pooled energy components. But the model is now encouraged toward a different completion.
 
 <!-- FIGURE:assignment -->
+
+<p class="visual-takeaway">Swapping the penalties keeps the geometry statistics fixed while changing which failure receives more credit.</p>
 
 The missing link is each completion's **score gradient**: the change in model parameters that increases its log-probability. Write it as \(h_i\). At policy ratio one, with fixed samples and token weights, the reward-surrogate gradient is linear in the advantages:
 

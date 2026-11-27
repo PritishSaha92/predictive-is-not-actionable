@@ -57,3 +57,11 @@ The version 2.1 focused browser checks passed playback start/pause/resume/comple
 The paper download is the current sixteen-page manuscript, including the assignment-swap diagram. Its SHA256 is recorded in `assets/paper/manifest.json` and checked by `tools/verify_revision.py`. All nine original paper figure exports are available in the assets; the article retains its seven explanatory figure families and existing interactive assignment example.
 
 The scientific records passed their hash and numerical checks. Browser checks passed at 360, 390, 768 and 1440 pixels, including equations, controls, all 185 selectable groups, print, no-JavaScript, local-file and repository-subpath reading. Playback, reduced motion and all 32 selected replay-point coordinates also passed. The paper copy and updated website remain local until the author pushes them.
+
+## Version 2.5 editorial polish
+
+The opening summary now presents three separate research questions, with questions and answers side-by-side on desktop and stacked on mobile. Two short takeaways follow the normalization and assignment examples. The first explicitly assumes equal penalties and ideal standardization; the second describes the within-incorrect swap. The existing figures, interactions, paper PDF and scientific records are unchanged.
+
+A transcription error in the methods note was corrected: the conditional length-energy upper quartile is 4.62%, matching the saved summary and manuscript, rather than 4.04%. The numerical check now recomputes both quartiles as well as medians for each cohort.
+
+Desktop/mobile browser checks passed at 360, 390, 768 and 1440 pixels, with direct visual inspection of the new overview. Checks also covered all existing controls, no-JavaScript and print reading, local-file and subpath hosting, playback, reduced motion and all 32 selected replay-point coordinates. The release remains prepared for a manual push.
