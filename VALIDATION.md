@@ -51,3 +51,9 @@ The full replay uses reconstructed prompts, fixed completion-mean LoRA score gra
 Repeated figure download rows and the opening CPU-tool link were removed from the reading flow. All files remain available in one collapsed resources section. Public GitHub links replace anonymous links in reader-facing pages. Guided normalization playback and selectable recorded-gradient plots supplement the existing interactions. The paper and numerical evidence are unchanged.
 
 The version 2.1 focused browser checks passed playback start/pause/resume/completion, interruption by manual controls, offscreen pause and reduced-motion rendering. Every selected point for the 32 recorded draws matches coordinates independently calculated from the saved numbers. Both public URLs were checked without authentication.
+
+## Version 2.4 manuscript synchronization
+
+The paper download is the current sixteen-page manuscript, including the assignment-swap diagram. Its SHA256 is recorded in `assets/paper/manifest.json` and checked by `tools/verify_revision.py`. All nine original paper figure exports are available in the assets; the article retains its seven explanatory figure families and existing interactive assignment example.
+
+The scientific records passed their hash and numerical checks. Browser checks passed at 360, 390, 768 and 1440 pixels, including equations, controls, all 185 selectable groups, print, no-JavaScript, local-file and repository-subpath reading. Playback, reduced motion and all 32 selected replay-point coordinates also passed. The paper copy and updated website remain local until the author pushes them.

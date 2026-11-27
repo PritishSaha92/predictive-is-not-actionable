@@ -6,6 +6,8 @@ ROOT=Path(__file__).resolve().parents[1];E=ROOT/'evidence/paper-v2'
 def load(n):return json.loads((E/n).read_text())
 def close(a,b):assert np.allclose(a,b,rtol=1e-9,atol=1e-12),(a,b)
 def main():
+    paper = json.loads((ROOT/'assets/paper/manifest.json').read_text())
+    assert hashlib.sha256((ROOT/'assets/paper'/paper['paper']).read_bytes()).hexdigest() == paper['sha256'], 'Paper PDF does not match manifest'
     for n,h in load('manifest.json').items():assert hashlib.sha256((E/n).read_bytes()).hexdigest()==h,n
     summary=load('replay_summary.json');r=load('replay_result.json');names=r['direction_names'];gram=np.array(r['direction_gram'])
     assert r['status']=='COMPLETE' and r['groups_complete']==185
