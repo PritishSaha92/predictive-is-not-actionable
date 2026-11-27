@@ -22,7 +22,7 @@ def check(root=ROOT):
             assert parsed.find(id=unquote(parts.fragment)), (dest.name, parts.fragment)
         checked += 1
 
-    for name in ['index','evidence','sources','companion']:
+    for name in ['index','evidence','sources']:
         source = root / (name+'.html')
         content = source.read_text(encoding='utf-8')
         assert '\u00e2\u20ac' not in content and '\ufffd' not in content and 'MATHRENDERTOKEN' not in content and '<!-- FIGURE:' not in content
@@ -39,6 +39,10 @@ def check(root=ROOT):
         if name=='index':
             assert len(soup.select('article > h2'))==8
             assert len(soup.select('article > figure'))==7
+            assert not soup.select('.figure-downloads')
+            assert not soup.select('a[href="companion.html"]')
+            assert 'anonymous.4open.science' not in content
+            assert soup.select_one('.resources')
             assert [f.get_text().split(' ')[1] for f in soup.select('figure > .figure-label')]==[str(i) for i in range(1,8)]
             assert len(soup.select('.katex'))>12 and not soup.select('.katex-error')
             assert len(soup.select('aside.margin-note'))==3
@@ -49,17 +53,18 @@ def check(root=ROOT):
             assert len(data['groups'])==500
             cfg=json.loads((root/'site.json').read_text(encoding='utf-8'))
             canon=soup.select_one('link[rel="canonical"]')
-            if cfg.get('publication_date'):
+            if cfg.get('publication_date') or cfg.get('public_url_verified'):
                 assert canon and canon['href']==cfg['canonical_url']
                 assert cfg['canonical_url'] in (root/'citation.bib').read_text(encoding='utf-8')
             else:
                 assert not canon
         for script in soup.select('script[src]'):
             assert not urlsplit(script['src']).scheme, 'Unexpected runtime external script'
+    assert 'evidence.html#try-it' in (root/'companion.html').read_text(encoding='utf-8')
     for css in (root/'assets').rglob('*.css'):
         for ref in re.findall(r'url\([\s\'"]*([^\)\'"\s]+)',css.read_text(encoding='utf-8')):
             target(css,ref)
-    print(f'Site check PASS: four pages, seven figures, local math, metadata, {checked} links/assets.')
+    print(f'Site check PASS: three reading pages, legacy redirect, seven figures, local math, metadata, {checked} links/assets.')
     return checked
 
 if __name__=='__main__':

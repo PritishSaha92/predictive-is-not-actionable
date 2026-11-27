@@ -30,6 +30,7 @@ These are illustrations or fixed-sample measurements as identified in each capti
     for name,cap in FIGURES:
         tex+='\n\\clearpage\n\\begin{figure}[ht]\n\\centering\n\\includegraphics[width=\\linewidth,height=.75\\textheight,keepaspectratio]{figures/'+name+'.pdf}\n\\caption{'+cap+'}\n\\end{figure}\n'
     tex+='\\end{document}\n'
+    tex=tex.replace('Version 2.0','Version '+json.loads((ROOT/'site.json').read_text(encoding='utf-8'))['version'])
     with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED) as z:
         z.writestr('main.tex',tex)
         z.writestr('README.md','# Figure collection\n\nUpload this ZIP to Overleaf and compile main.tex with pdfLaTeX. All figure PDFs are included; no shell escape, external downloads or custom fonts are required. Editable SVG/Excalidraw and Python sources are in the website release. Figures preserve the scope in their captions; they do not demonstrate task improvement.\n')

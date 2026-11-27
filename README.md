@@ -2,13 +2,13 @@
 
 An illustrated research note by Pritish Saha, accompanying **What Survives Group Normalization? A Credit-Assignment Audit of Reward Shaping in GRPO**.
 
-Open `index.html` directly, or serve the folder. The finished site needs no API, GPU, build server or runtime CDN. Version 2 follows the final paper through outcome separation, surviving advantage variation, assignment-sensitive gradients, and the complete 185-group replay.
+Open `index.html` directly, or serve the folder. The finished site needs no API, GPU, build server or runtime CDN. Version 2.1 follows the final paper through outcome separation, surviving advantage variation, assignment-sensitive gradients, and the complete 185-group replay.
 
 ## Read and explore
 
 - Eight short sections, with optional technical detail and a separate evidence page.
 - Seven figure families with desktop/mobile SVG and PDF exports; three editable Excalidraw diagrams.
-- Reward-normalization calculator, penalty-assignment example, 185-group record inspector and all 32 recorded shuffle comparisons.
+- Reward-normalization calculator with guided playback, animated penalty-assignment example, 185-group record inspector and selectable measured plots for all 32 shuffles.
 - Locally rendered LaTeX equations, HTML/MathML, local fonts, static fallbacks and print styles.
 - Final paper PDF, complete scientific evidence archive, CPU companion, and a self-contained Overleaf figure collection.
 
@@ -60,7 +60,7 @@ Math uses `\(...\)` and `\[...\]`, rendered locally by bundled KaTeX. Figure dat
 |---|---|
 | `index.html`, `article.md` | Article and editable source |
 | `evidence.html`, `sources.html` | Cohorts, methods, limitations and attribution |
-| `companion.html`, `companion/` | Readable guide and generic grouped-reward CPU tool |
+| `companion/` | Generic grouped-reward CPU tool; guide is in supporting notes |
 | `assets/diagrams/` | Desktop/mobile figures and editable scenes |
 | `assets/paper/` | Final manuscript, original paper figure exports and Overleaf collection |
 | `assets/assignment.js` | Exact synthetic permutation example |
@@ -77,6 +77,7 @@ python -B tools/check_math.py
 python -B tools/verify_revision.py
 python -B tools/check_site.py
 node tools/qa.cjs
+node tools/qa_interactions.cjs
 python tools/package_site.py
 ```
 
@@ -93,3 +94,9 @@ The learned squared residual norm is 1.0824 times its exact permutation expectat
 ## Attribution
 
 The work began in Pritish Saha's bachelor's thesis under Prof. Pawan Goyal at IIT Kharagpur. `citation.bib` cites the blog; the manuscript and its bibliography are separately available. Original code is MIT licensed. Text and original figures are copyright 2026 Pritish Saha; the code license does not relicense other research artifacts. See `LICENSE` and `THIRD_PARTY_NOTICES.md`.
+
+## Reading-page refinement (version 2.1)
+
+Paper and Code are the opening links. Figure downloads are consolidated under a collapsed Figures, data and code section at the end. The CPU guide is part of the supporting notes; companion.html forwards old links there. Playback is reader-initiated, pauses offscreen or in a hidden tab, and respects reduced-motion preferences. The seven scientific figures are unchanged; the replay plots now highlight recorded assignments without sampling new values. All visible research-code links use the public GitHub repository.
+
+The established hosting path is https://pritishsaha92.github.io/predictive-is-not-actionable/. The URL was verified publicly accessible on 28 November 2026. The revision date and canonical citation URL are configured; no original publication date is invented.

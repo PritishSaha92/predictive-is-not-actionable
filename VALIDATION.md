@@ -1,6 +1,6 @@
-# Version 2 validation
+# Version 2.1 validation
 
-Prepared 27 November 2026. This revision incorporates the final paper and the completed 185-group model-gradient replay. It does not rerun GPU computation or training.
+Updated 28 November 2026. This revision incorporates the final paper and the completed 185-group model-gradient replay. It does not rerun GPU computation or training.
 
 ## Scientific checks
 
@@ -20,7 +20,7 @@ Current outputs: `evidence/paper-v2/verification.json` and `claims.json`. The or
 
 ## Rendering and interaction
 
-- Four HTML pages: article, evidence, sources and CPU companion guide.
+- Three reading pages: article, supporting notes and sources. The previous companion URL forwards to the guide in the supporting notes.
 - Seven numbered main figures, each with desktop/mobile SVG and PDF exports. Three conceptual diagrams also have editable Excalidraw scenes.
 - Browser checks at 360, 390, 768 and 1440 pixels: no document overflow, missing images, failed requests, runtime errors or unresolved math.
 - Calculator presets, stabilizer, sliders and keyboard controls checked.
@@ -38,10 +38,16 @@ Browser reports and screenshots live in `.preview/`; they are not needed by the 
 
 The release uses an explicit file allowlist and verifies every archived file against a SHA256 manifest. Research working folders, environment files, dependency installations, previews, operational logs and planning documents are excluded. The separate scientific archive was tested for ZIP integrity.
 
-This is a complete local website release, not a claim of live publication. The final public URL and actual publication date remain author-selected metadata. `tools/prepare_release.py` updates them and rebuilds the package without publishing.
+The existing public blog and research repository returned HTTP 200 without authentication on 28 November 2026. The canonical URL and revision date are configured. This revised build remains local until the author pushes it; the original publication date is not invented.
 
 ## Scientific limits retained
 
 The original task comparison has one training seed and a confounded nearest-expert comparator. The later sample is a fresh generation pass rather than the original evaluation; answer-level diversity differs and the cause is unresolved. The head-gradient lifecycle defect remains disclosed.
 
 The full replay uses reconstructed prompts, fixed completion-mean LoRA score gradients and untempered logits on temperature-0.6 samples. It is not an unbiased on-policy estimate or a reconstruction of historical optimizer updates. No length-permutation distribution or corrected multi-seed learning study is claimed. Geometry and gradient differences do not establish useful credit assignment.
+
+## Version 2.1 presentation checks
+
+Repeated figure download rows and the opening CPU-tool link were removed from the reading flow. All files remain available in one collapsed resources section. Public GitHub links replace anonymous links in reader-facing pages. Guided normalization playback and selectable recorded-gradient plots supplement the existing interactions. The paper and numerical evidence are unchanged.
+
+The version 2.1 focused browser checks passed playback start/pause/resume/completion, interruption by manual controls, offscreen pause and reduced-motion rendering. Every selected point for the 32 recorded draws matches coordinates independently calculated from the saved numbers. Both public URLs were checked without authentication.

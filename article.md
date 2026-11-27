@@ -1,7 +1,7 @@
 <div class="opening-note" markdown="1">
 **The short version.** A score can separate right answers from wrong ones while adding little new direction after GRPO normalizes rewards. Even when it adds a new direction, the usual advantage statistics cannot tell whether credit went to the right completions. This note follows both questions through the calculation and a fixed-checkpoint gradient replay.
 
-[Read the paper](assets/paper/grpo-reward-shaping.pdf) · [Code and evidence](https://anonymous.4open.science/r/grpo-reward-shaping/) · [Run the CPU audit](companion.html)
+[Paper](assets/paper/grpo-reward-shaping.pdf) · [Code](https://github.com/PritishSaha92/grpo-reward-shaping)
 </div>
 
 ## A score that worked, a result that didn't improve {#result}
@@ -226,7 +226,7 @@ The practical lesson is to inspect the whole route from a score to an update.
 | Assignment | Completion-gradient comparisons and within-class permutations, with an independent criterion for learning quality. |
 | Trainability | The head's objective and two consecutive optimizer cycles, including gradient clearing and updates. |
 
-The [CPU companion](companion.html) computes the reward/advantage checks. The [paper and evidence](evidence.html#reproduction) provide the gradient estimator, exact reference and completed replay. Rewards alone cannot recover model-gradient geometry.
+The [accompanying code](https://github.com/PritishSaha92/grpo-reward-shaping) computes the reward/advantage checks. The [supporting material](evidence.html#reproduction) provides the gradient estimator, exact reference and completed replay. Rewards alone cannot recover model-gradient geometry.
 
 This applies as a design question to format rewards, length penalties, and judges supplying training rewards. The exact equations concern the stated group normalization; other pipelines need their own analysis. A frozen judge does not need a gradient from policy training. If a scorer is learned, its supervision should serve the role it actually plays. Here, teaching separation between successes and failures did not directly supervise a useful ordering among failures.
 

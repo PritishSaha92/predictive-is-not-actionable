@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 FILES=['index.html','evidence.html','sources.html','companion.html','article.md','evidence.md','sources.md',
        'site.json','citation.bib','references.bib','README.md','VALIDATION.md','LICENSE',
        'THIRD_PARTY_NOTICES.md','requirements.txt','package.json','package-lock.json',
-       '.nojekyll','.gitignore']
+       '.nojekyll','.gitignore','.gitattributes']
 DIRS=['assets','companion','evidence','tools']
 
 def main():
