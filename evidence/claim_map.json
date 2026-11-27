@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "claims": [
+    {
+      "claim_id": "C01",
+      "wording": "Headline task means",
+      "status": "recomputed_from_saved_records",
+      "result_file": "evidence/derived/paired_results.json",
+      "result_sha256": "e6cf1696dde2318af4bd649e5e9fe98fbe35f6d1f222c1083e30177000b19ed5",
+      "result_key": "runs",
+      "verification_date": "2026-11-26",
+      "limitations": "CPU reproduction of saved-record analysis, not new training or raw model extraction. Cohort/estimator and input hashes are in the linked outputs and manifest."
+    },
+    {
+      "claim_id": "C02",
+      "wording": "G7 minus GRPO paired comparison",
+      "status": "recomputed_from_saved_records",
+      "result_file": "evidence/derived/paired_results.json",
+      "result_sha256": "e6cf1696dde2318af4bd649e5e9fe98fbe35f6d1f222c1083e30177000b19ed5",
+      "result_key": "comparisons.G7_minus_A_2000",
+      "verification_date": "2026-11-26",
+      "limitations": "CPU reproduction of saved-record analysis, not new training or raw model extraction. Cohort/estimator and input hashes are in the linked outputs and manifest."
+    },
+    {
+      "claim_id": "C03",
+      "wording": "Pooled diagnostic AUROC",
+      "status": "recomputed_from_saved_records",
+      "result_file": "evidence/derived/coverage_advantage.json",
+      "result_sha256": "4f8eff5219efe7d36bf7f7168bd1623e3a3b5d0b7cb36b70a02ec5dc32be27e0",
+      "result_key": "diagnostic_geometry.pooled_auroc_neg_distance",
+      "verification_date": "2026-11-26",
+      "limitations": "CPU reproduction of saved-record analysis, not new training or raw model extraction. Cohort/estimator and input hashes are in the linked outputs and manifest."
+    },
+    {
+      "claim_id": "C04",
+      "wording": "Within-prompt pair-weighted diagnostic AUROC",
+      "status": "recomputed_from_saved_records",
+      "result_file": "evidence/derived/coverage_advantage.json",
+      "result_sha256": "4f8eff5219efe7d36bf7f7168bd1623e3a3b5d0b7cb36b70a02ec5dc32be27e0",
+      "result_key": "diagnostic_geometry.within_prompt_pair_weighted_auroc_neg_distance",
+      "verification_date": "2026-11-26",
+      "limitations": "CPU reproduction of saved-record analysis, not new training or raw model extraction. Cohort/estimator and input hashes are in the linked outputs and manifest."
+    },
+    {
+      "claim_id": "C05",
+      "wording": "Global advantage cosine",
+      "status": "recomputed_from_saved_records",
+      "result_file": "evidence/derived/coverage_advantage.json",
+      "result_sha256": "4f8eff5219efe7d36bf7f7168bd1623e3a3b5d0b7cb36b70a02ec5dc32be27e0",
+      "result_key": "advantage.cosine_shaped_vs_binary_all_rollouts",
+      "verification_date": "2026-11-26",
+      "limitations": "CPU reproduction of saved-record analysis, not new training or raw model extraction. Cohort/estimator and input hashes are in the linked outputs and manifest."
+    },
+    {
+      "claim_id": "C06",
+      "wording": "Global orthogonal energy",
+      "status": "recomputed_from_saved_records",
+      "result_file": "evidence/derived/coverage_advantage.json",
+      "result_sha256": "4f8eff5219efe7d36bf7f7168bd1623e3a3b5d0b7cb36b70a02ec5dc32be27e0",
+      "result_key": "advantage.novel_advantage_energy_fraction_all_rollouts",
+      "verification_date": "2026-11-26",
+      "limitations": "CPU reproduction of saved-record analysis, not new training or raw model extraction. Cohort/estimator and input hashes are in the linked outputs and manifest."
+    },
+    {
+      "claim_id": "C07",
+      "wording": "Relative advantage change",
+      "status": "recomputed_from_saved_records",
+      "result_file": "evidence/derived/coverage_advantage.json",
+      "result_sha256": "4f8eff5219efe7d36bf7f7168bd1623e3a3b5d0b7cb36b70a02ec5dc32be27e0",
+      "result_key": "advantage.relative_delta_norm_all_rollouts",
+      "verification_date": "2026-11-26",
+      "limitations": "CPU reproduction of saved-record analysis, not new training or raw model extraction. Cohort/estimator and input hashes are in the linked outputs and manifest."
+    },
+    {
+      "claim_id": "C08",
+      "wording": "Advantage norm ratio",
+      "status": "recomputed_from_saved_records",
+      "result_file": "evidence/derived/coverage_advantage.json",
+      "result_sha256": "4f8eff5219efe7d36bf7f7168bd1623e3a3b5d0b7cb36b70a02ec5dc32be27e0",
+      "result_key": "advantage.norm_ratio_shaped_to_binary_all_rollouts",
+      "verification_date": "2026-11-26",
+      "limitations": "CPU reproduction of saved-record analysis, not new training or raw model extraction. Cohort/estimator and input hashes are in the linked outputs and manifest."
+    },
+    {
+      "claim_id": "C09",
+      "wording": "Median group orthogonal energy",
+      "status": "recomputed_from_saved_records",
+      "result_file": "evidence/derived/groups.json",
+      "result_sha256": "2da7a7cc52b743fe9d9bb61403455c6c466c7f300de9c36220a7aa8eb35102ab",
+      "result_key": "metadata.median_energy",
+      "verification_date": "2026-11-26",
+      "limitations": "CPU reproduction of saved-record analysis, not new training or raw model extraction. Cohort/estimator and input hashes are in the linked outputs and manifest."
+    },
+    {
+      "claim_id": "C11",
+      "wording": "Re-decode composition",
+      "status": "recomputed_from_saved_records",
+      "result_file": "evidence/derived/decode_discrepancy.json",
+      "result_sha256": "78b7aa93f7727392461cb29669d8d99f730d683d466aecccf9062071fef049c1",
+      "result_key": "redecode.groups",
+      "verification_date": "2026-11-26",
+      "limitations": "CPU reproduction of saved-record analysis, not new training or raw model extraction. Cohort/estimator and input hashes are in the linked outputs and manifest."
+    },
+    {
+      "claim_id": "C12",
+      "wording": "Direct shaping coverage on re-decode",
+      "status": "recomputed_from_saved_records",
+      "result_file": "evidence/derived/coverage_advantage.json",
+      "result_sha256": "4f8eff5219efe7d36bf7f7168bd1623e3a3b5d0b7cb36b70a02ec5dc32be27e0",
+      "result_key": "coverage.nonzero_bonus_rollout_fraction",
+      "verification_date": "2026-11-26",
+      "limitations": "CPU reproduction of saved-record analysis, not new training or raw model extraction. Cohort/estimator and input hashes are in the linked outputs and manifest."
+    },
+    {
+      "claim_id": "C13",
+      "wording": "Reconstructed training composition",
+      "status": "recomputed_from_saved_records",
+      "result_file": "evidence/derived/training_coverage.json",
+      "result_sha256": "51962c03d9a4ead87cb2230e0976f70cb13cf9480712728086c9654a3c1a38ea",
+      "result_key": "coverage.groups",
+      "verification_date": "2026-11-26",
+      "limitations": "CPU reproduction of saved-record analysis, not new training or raw model extraction. Cohort/estimator and input hashes are in the linked outputs and manifest."
+    },
+    {
+      "claim_id": "C14",
+      "wording": "Reconstructed training shaping eligibility",
+      "status": "recomputed_from_saved_records",
+      "result_file": "evidence/derived/training_coverage.json",
+      "result_sha256": "51962c03d9a4ead87cb2230e0976f70cb13cf9480712728086c9654a3c1a38ea",
+      "result_key": "coverage.nonzero_bonus_rollout_fraction",
+      "verification_date": "2026-11-26",
+      "limitations": "CPU reproduction of saved-record analysis, not new training or raw model extraction. Cohort/estimator and input hashes are in the linked outputs and manifest."
+    },
+    {
+      "claim_id": "C15",
+      "wording": "Training correctness window means",
+      "status": "recomputed_from_saved_records",
+      "result_file": "evidence/derived/training_coverage.json",
+      "result_sha256": "51962c03d9a4ead87cb2230e0976f70cb13cf9480712728086c9654a3c1a38ea",
+      "result_key": "first_100.mean_reward;last_100.mean_reward",
+      "verification_date": "2026-11-26",
+      "limitations": "CPU reproduction of saved-record analysis, not new training or raw model extraction. Cohort/estimator and input hashes are in the linked outputs and manifest."
+    },
+    {
+      "claim_id": "C16",
+      "wording": "Active head loss window means",
+      "status": "recomputed_from_saved_records",
+      "result_file": "evidence/derived/training_coverage.json",
+      "result_sha256": "51962c03d9a4ead87cb2230e0976f70cb13cf9480712728086c9654a3c1a38ea",
+      "result_key": "first_100.mean_active_head_loss;last_100.mean_active_head_loss",
+      "verification_date": "2026-11-26",
+      "limitations": "CPU reproduction of saved-record analysis, not new training or raw model extraction. Cohort/estimator and input hashes are in the linked outputs and manifest."
+    },
+    {
+      "claim_id": "C17",
+      "wording": "Matrix off-diagonal movement",
+      "status": "recomputed_from_saved_records",
+      "result_file": "evidence/derived/training_coverage.json",
+      "result_sha256": "51962c03d9a4ead87cb2230e0976f70cb13cf9480712728086c9654a3c1a38ea",
+      "result_key": "trainability",
+      "verification_date": "2026-11-26",
+      "limitations": "CPU reproduction of saved-record analysis, not new training or raw model extraction. Cohort/estimator and input hashes are in the linked outputs and manifest."
+    },
+    {
+      "claim_id": "C18",
+      "wording": "Locked/re-decode correctness",
+      "status": "recomputed_from_saved_records",
+      "result_file": "evidence/derived/decode_discrepancy.json",
+      "result_sha256": "78b7aa93f7727392461cb29669d8d99f730d683d466aecccf9062071fef049c1",
+      "result_key": "locked.mean_correctness;redecode.mean_correctness",
+      "verification_date": "2026-11-26",
+      "limitations": "CPU reproduction of saved-record analysis, not new training or raw model extraction. Cohort/estimator and input hashes are in the linked outputs and manifest."
+    },
+    {
+      "claim_id": "C19",
+      "wording": "Locked/re-decode pass@8",
+      "status": "recomputed_from_saved_records",
+      "result_file": "evidence/derived/decode_discrepancy.json",
+      "result_sha256": "78b7aa93f7727392461cb29669d8d99f730d683d466aecccf9062071fef049c1",
+      "result_key": "locked.empirical_pass_at_8;redecode.empirical_pass_at_8",
+      "verification_date": "2026-11-26",
+      "limitations": "CPU reproduction of saved-record analysis, not new training or raw model extraction. Cohort/estimator and input hashes are in the linked outputs and manifest."
+    },
+    {
+      "claim_id": "C20",
+      "wording": "Locked/re-decode mixed group count",
+      "status": "recomputed_from_saved_records",
+      "result_file": "evidence/derived/decode_discrepancy.json",
+      "result_sha256": "78b7aa93f7727392461cb29669d8d99f730d683d466aecccf9062071fef049c1",
+      "result_key": "locked.groups.mixed;redecode.groups.mixed",
+      "verification_date": "2026-11-26",
+      "limitations": "CPU reproduction of saved-record analysis, not new training or raw model extraction. Cohort/estimator and input hashes are in the linked outputs and manifest."
+    },
+    {
+      "claim_id": "C10",
+      "wording": "32-group gradient replay",
+      "status": "recorded_not_replayed",
+      "result_file": "evidence/recorded/gradient_replay.json",
+      "result_sha256": "abe8c8c8c8829d9b81713d165f0f74a89d1e00a0fd2789e5eb6be83ba25a9c9d",
+      "scope": "The recorded selected IDs and extraction-record hash were checked; no model gradient was recomputed. Missing exact model/checkpoint provenance remains missing. The on-policy label in the original record is not adopted; see evidence/replay_scope_note.md."
+    },
+    {
+      "claim_id": "C21",
+      "wording": "Prospective follow-up remained incomplete",
+      "status": "prospective",
+      "source": "LaViDA/PTA_2026_LIVE_EXECUTION_LOG.md (local operational log; not redistributed)",
+      "scope": "Historical completion status reviewed; no confirmatory results represented here."
+    },
+    {
+      "claim_id": "C22",
+      "wording": "Head clearing/clipping lifecycle defect",
+      "status": "recorded_source_audit",
+      "source": "LaViDA/EXPERIMENTS.md and historical trainer source audit",
+      "scope": "Reported implementation finding, not a replay of historical updates or causal quantification."
+    },
+    {
+      "claim_id": "C23",
+      "wording": "Intermediate greedy checkpoint curve",
+      "status": "excluded",
+      "scope": "Intermediate checkpoint evaluation records were not traced; no curve generated from hard-coded numbers."
+    }
+  ]
+}

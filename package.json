@@ -1,0 +1,19 @@
+{
+  "name": "grpo-mechanism-audit",
+  "version": "2.0.0",
+  "description": "A visual audit of latent reward shaping in GRPO",
+  "scripts": {
+    "build": "python tools/build_figures.py && python tools/package_figures.py && python tools/build_site.py",
+    "verify": "python tools/verify_evidence.py && python tools/check_math.py && python tools/verify_revision.py && python tools/check_site.py",
+    "qa": "node tools/qa.cjs",
+    "preview": "node tools/server.cjs",
+    "package": "python tools/package_site.py"
+  },
+  "keywords": [],
+  "author": "Pritish Saha",
+  "license": "MIT",
+  "devDependencies": {
+    "playwright": "1.56.1"
+  },
+  "private": true
+}

@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "collection_date": "2026-11-26",
+  "files": [
+    {
+      "source": "LaViDA/eval_results/oracle_phase3_seed0_n8/g7_coverage_advantage_records.json",
+      "source_sha256": "ea070a0281d6dab2d9f3a08745c2d0df19eccc4cea5f6506ee6e14af14e4742e",
+      "packaged": "evidence/inputs/geometry_records.json",
+      "packaged_sha256": "ea070a0281d6dab2d9f3a08745c2d0df19eccc4cea5f6506ee6e14af14e4742e",
+      "transformation": "byte-identical copy",
+      "role": "derived extraction records, not independently re-extracted"
+    },
+    {
+      "source": "LaViDA/eval_results/g7_training_history.csv",
+      "source_sha256": "4cc55f1d6e9a110f6fd9e1d952e452c9e9f2fa52ddc3335678b1a382c9f000c1",
+      "packaged": "evidence/inputs/training_history.csv",
+      "packaged_sha256": "4cc55f1d6e9a110f6fd9e1d952e452c9e9f2fa52ddc3335678b1a382c9f000c1",
+      "transformation": "byte-identical copy",
+      "role": "group-level historical training log"
+    },
+    {
+      "source": "LaViDA/eval_results/oracle_phase3_seed0_n8/g7_coverage_advantage_analysis.json",
+      "source_sha256": "877a5944047c4b8b5b89a8e68666c6b8bcaf9906a9eff1934ed97f95668d37bf",
+      "packaged": "evidence/recorded/original_advantage_analysis.json",
+      "packaged_sha256": "877a5944047c4b8b5b89a8e68666c6b8bcaf9906a9eff1934ed97f95668d37bf",
+      "transformation": "byte-identical copy",
+      "role": "reference aggregate; includes imported replay"
+    },
+    {
+      "source": "LaViDA/eval_results/g7_training_coverage_analysis.json",
+      "source_sha256": "8a652c6ac358be7e6fedcf11ada35aa10c746c7687224241f9c3231321d34e4f",
+      "packaged": "evidence/recorded/original_training_analysis.json",
+      "packaged_sha256": "8a652c6ac358be7e6fedcf11ada35aa10c746c7687224241f9c3231321d34e4f",
+      "transformation": "byte-identical copy",
+      "role": "reference training summaries"
+    },
+    {
+      "source": "LaViDA/eval_results/oracle_phase3_seed0_n8/g7_policy_gradient_alignment.json",
+      "source_sha256": "abe8c8c8c8829d9b81713d165f0f74a89d1e00a0fd2789e5eb6be83ba25a9c9d",
+      "packaged": "evidence/recorded/gradient_replay.json",
+      "packaged_sha256": "abe8c8c8c8829d9b81713d165f0f74a89d1e00a0fd2789e5eb6be83ba25a9c9d",
+      "transformation": "byte-identical copy",
+      "role": "recorded-only model gradient replay"
+    },
+    {
+      "source": "LaViDA/eval_results/oracle_phase3_seed0_n8/g7_decode_discrepancy_analysis.json",
+      "source_sha256": "97c13122d29412159b9689eea015d7f9e7bfcaa9c2cf5fc611ae166c02902462",
+      "packaged": "evidence/recorded/original_decode_discrepancy.json",
+      "packaged_sha256": "97c13122d29412159b9689eea015d7f9e7bfcaa9c2cf5fc611ae166c02902462",
+      "transformation": "byte-identical copy",
+      "role": "reference decoder discrepancy"
+    },
+    {
+      "source": "LaViDA/eval_results/oracle_phase3_seed0_n8/paired_analysis_g7_principled_cr_seed0.txt",
+      "source_sha256": "e2d3d660cf67b9dfd6d1eed6000fda9f3a6cd9a6bd7d4fc6151afa5c825412ed",
+      "packaged": "evidence/recorded/original_paired_analysis.txt",
+      "packaged_sha256": "e2d3d660cf67b9dfd6d1eed6000fda9f3a6cd9a6bd7d4fc6151afa5c825412ed",
+      "transformation": "byte-identical copy",
+      "role": "reference paired results"
+    },
+    {
+      "source": "LaViDA/scripts/analyze_coverage_advantage_novelty.py",
+      "source_sha256": "0fd28f87cc14b3919a585769940cea15834e1e9a14d3dc71cfd209f4381c80b5",
+      "packaged": "evidence/estimators/analyze_coverage_advantage_novelty.py",
+      "packaged_sha256": "0fd28f87cc14b3919a585769940cea15834e1e9a14d3dc71cfd209f4381c80b5",
+      "transformation": "byte-identical copy",
+      "role": "historical estimator source snapshot; model estimator not run by CPU build"
+    },
+    {
+      "source": "LaViDA/scripts/analyze_g7_training_coverage.py",
+      "source_sha256": "64e4678ed28c1f46e5ce8b318f3b6acf139c1409e2ff8cc38c7f9ab6b7c1561e",
+      "packaged": "evidence/estimators/analyze_g7_training_coverage.py",
+      "packaged_sha256": "64e4678ed28c1f46e5ce8b318f3b6acf139c1409e2ff8cc38c7f9ab6b7c1561e",
+      "transformation": "byte-identical copy",
+      "role": "historical estimator source snapshot; model estimator not run by CPU build"
+    },
+    {
+      "source": "LaViDA/scripts/analyze_math500_n8.py",
+      "source_sha256": "7fe1df5ed3031f7aeb95d53dc2bd0a7bdcc5520799b6908e3207c0a1c584fe5b",
+      "packaged": "evidence/estimators/analyze_math500_n8.py",
+      "packaged_sha256": "7fe1df5ed3031f7aeb95d53dc2bd0a7bdcc5520799b6908e3207c0a1c584fe5b",
+      "transformation": "byte-identical copy",
+      "role": "historical estimator source snapshot; model estimator not run by CPU build"
+    },
+    {
+      "source": "LaViDA/scripts/estimate_g7_policy_gradient_alignment.py",
+      "source_sha256": "8275e4a506a35d5a399f1756a8641f25de0d04b0e346c5030345357449d0ffcb",
+      "packaged": "evidence/estimators/estimate_g7_policy_gradient_alignment.py",
+      "packaged_sha256": "8275e4a506a35d5a399f1756a8641f25de0d04b0e346c5030345357449d0ffcb",
+      "transformation": "byte-identical copy",
+      "role": "historical estimator source snapshot; model estimator not run by CPU build"
+    },
+    {
+      "source": "LaViDA/eval_results/oracle_phase3_seed0_n8/a_2000_seed0_math500_n8/math500_pass8_results.json",
+      "source_sha256": "3a92af5b510e34386b8079cd09ef2681d6e2b064aa265c3b65d83b38c6baf0df",
+      "packaged": "evidence/inputs/A_2000.json",
+      "packaged_sha256": "387baaebff834ded317e65d524aa18f941b6e874be993b2fea432ecd4e4e5359",
+      "transformation": "field projection of per-problem records preserving sample correctness and exact parsed predictions",
+      "role": "CPU paired/count analysis"
+    },
+    {
+      "source": "LaViDA/eval_results/oracle_phase3_seed0_n8/d_oracleaug_seed0_math500_n8/math500_pass8_results.json",
+      "source_sha256": "5671ceab113f048009b9f4aaa8e61e56b80c90c2cb3ac39d5274cc31100e0e25",
+      "packaged": "evidence/inputs/D_OracleAug.json",
+      "packaged_sha256": "86d3a50a243b2bb7ec555d200e7ee48e837e1d54fcc6e706704190b7c0f6de5e",
+      "transformation": "field projection of per-problem records preserving sample correctness and exact parsed predictions",
+      "role": "CPU paired/count analysis"
+    },
+    {
+      "source": "LaViDA/eval_results/oracle_phase3_seed0_n8/g7_principled_cr_seed0_math500_n8/math500_pass8_results.json",
+      "source_sha256": "9fdef419c21318b2db91b4192494eef25f4d3ad53d572af826e5e1deef6cbce5",
+      "packaged": "evidence/inputs/G7.json",
+      "packaged_sha256": "7c1316008f6588667a060f95448c8df3f0c7f7764cb737701cad09ab59d4bcfd",
+      "transformation": "field projection of per-problem records preserving sample correctness and exact parsed predictions",
+      "role": "CPU paired/count analysis"
+    },
+    {
+      "source": "LaViDA/eval_results/oracle_phase3_seed0_n8/g7_principled_cr_seed0_math500_n8_redecode/math500_pass8_results.json",
+      "source_sha256": "d5a29873bede905e4501a365677793c65325e032aec6f426762053a003cc27bd",
+      "packaged": "evidence/inputs/G7_redecode.json",
+      "packaged_sha256": "946744a1d0b78be8eee1f987eba9470340ab76f1422e5791140c5190ca6c4f05",
+      "transformation": "field projection of per-problem records preserving sample correctness and exact parsed predictions",
+      "role": "CPU paired/count analysis"
+    },
+    {
+      "source": "LaViDA/eval_results/oracle_phase3_seed0_n8/g7_principled_cr_seed0_math500_n8_redecode/summary.json",
+      "source_sha256": "23eb52ebd1c2c6c8bb7b9c2eaff2ac52bf81cf6b42b009c03c3ff4420998348c",
+      "packaged": "evidence/recorded/redecode_summary.json",
+      "packaged_sha256": "23eb52ebd1c2c6c8bb7b9c2eaff2ac52bf81cf6b42b009c03c3ff4420998348c",
+      "transformation": "byte-identical copy",
+      "role": "recorded decoder temperature and aggregate evaluation; replay-scope qualification"
+    }
+  ]
+}

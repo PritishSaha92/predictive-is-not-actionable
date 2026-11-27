@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "scope": "CPU verification of saved full-replay arithmetic and blog illustrations; no GPU rerun",
+  "groups": 185,
+  "completion_records": 1480,
+  "draws_checked": 32,
+  "conditional_groups": 132,
+  "checks": [
+    "SHA256 inputs",
+    "Gram-derived gradient metrics",
+    "all draw metrics and difference identity",
+    "own-rule exact references",
+    "conditional energy medians",
+    "pooled geometry identities",
+    "exhaustive permutation identity",
+    "actual JavaScript assignment fixture"
+  ]
+}

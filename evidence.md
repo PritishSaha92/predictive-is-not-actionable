@@ -1,0 +1,181 @@
+# Evidence and reproduction scope
+
+This article combines an exact mathematical illustration with a retrospective audit of one completed training seed. Its evidence does not come from one interchangeable dataset. This page identifies the cohorts, metric definitions, and reproduction limits so that the main narrative can remain readable.
+
+The bundled [verification report](evidence/verification_report.md), [claim map](evidence/claim_map.json), and [input hashes](evidence/input_hashes.json) document the original audit snapshot. The [CPU companion](companion.html) provides the reusable reward/advantage audit. Reproducing summaries from stored distances is different from extracting those distances again from model weights and tokens.
+
+## Historical task comparison {#performance}
+
+The main table uses the locked seed-0 MATH-500 evaluation: 500 aligned prompts and eight samples per prompt. Mean correctness is the average of each prompt's fraction correct. Empirical pass@8 is the fraction with at least one correct sample; these are not interchangeable metrics.
+
+| Arm | n=8 mean correctness | Empirical pass@8 |
+|---|---:|---:|
+| GRPO | 74.88% | 75.80% |
+| Learned-distance shaping | 73.85% | 74.60% |
+| Oracle-augmented nearest-MSE | 79.58% | 80.20% |
+
+Learned shaping minus GRPO is −1.03 percentage points, with a recorded paired-prompt-bootstrap 95% interval of [−4.35,+2.30] pp. The historical analysis uses 20,000 resamples and seed 0. Paired intervals account for variation across prompts conditional on the trained checkpoints; they do not estimate uncertainty across training seeds. A failure to reject a difference is not an equivalence test.
+
+Nearest-MSE differs in objective, reference source, query/gating details, and where its loss enters training. Its offline pool is Oracle-augmented. The table cannot isolate the value of the MSE objective or establish that all simpler methods outperform learned shaping.
+
+The preregistered learned-shaping hypothesis and decision rule concern the original experiment. Coverage, advantage geometry, diagnostic AUROC, and gradient replay are retrospective analyses; they must not be described as preregistered mechanism tests.
+
+## Post-hoc reward and advantage geometry {#geometry}
+
+The re-decode has 500 groups of eight rollouts, with 185 mixed, 47 all-wrong, and 268 all-correct groups. For the deployed rule, correct and homogeneous-group rollouts have zero operational penalty. Incorrect members of mixed groups use distance to the nearest in-group correct reference. The audit uses β=0.1 and population standard deviation plus 10⁻⁴ for each prompt.
+
+| Quantity | Point estimate | Prompt-bootstrap 95% interval |
+|---|---:|---:|
+| Concatenated advantage cosine | 0.978646 | [0.973395, 0.983387] |
+| Global orthogonal energy | 4.2252% | [3.2950%, 5.2501%] |
+| Relative advantage change | 20.6669% | [18.2286%, 23.0682%] |
+| Advantage norm ratio | 1.000092 | [1.000087, 1.000097] |
+| Median per-mixed-group energy | 1.3460% | Not estimated in the saved audit |
+
+Global energy is one minus the squared cosine between the concatenated vectors. It is not the mean of per-group energies. The chart's 185 values each compare one mixed group's binary and shaped advantages. Homogeneous groups have undefined per-group cosine; their zero blocks can remain in the concatenated computation without changing its value.
+
+The data inspector reconstructs rewards and advantages from derived records. It does not display raw completions. Its default is the eligible group closest to median per-group energy, with lexical group ID breaking ties. Every eligible group is selectable; the default was not selected for an especially persuasive example.
+
+Strict correct–incorrect reward-order reversal is impossible under nonnegative learned-distance penalties: correct reward is 1 and incorrect reward is at most 0. Breaking ties among incorrect solutions, changing an advantage's sign, and reversing cross-outcome reward order are different events.
+
+### What AUROC means here
+
+Pooled AUROC of negative diagnostic distance is 0.710796 on 1,460 scorable rollouts. Pair-weighted within-prompt AUROC is 0.618313, with interval [0.570760,0.666364], over 1,944 positive–negative pairs across 165 eligible prompts.
+
+Diagnostic distance and deployed distance are different fields. Correct rollouts receive no deployed penalty, but can have a diagnostic distance to another correct rollout. A lone correct rollout has no such other correct reference, so those groups cannot enter the within-prompt AUROC. Missing diagnostic values must never be replaced with deployed zeros when computing discrimination.
+
+Both AUROCs use correctness labels to construct the reference set. They do not measure label-free reranking performance, independent held-out scorer accuracy, or the utility of preferences among incorrect solutions. The 165 pair-eligible prompts should not be confused with the 185 mixed groups used for advantage geometry.
+
+## Full mixed-group model-gradient replay {#replay}
+
+The completed replay covers every mixed group in the saved test sample: **185 groups, 1,480 completions**. The model's LoRA score gradients are evaluated once per completion and reused for binary, learned, group-constant and length weighting, plus 32 within-incorrect permutations of the learned penalties. There are no sampled length permutations.
+
+| Comparison | Cosine | Norm ratio | Relative difference |
+|---|---:|---:|---:|
+| Learned / binary | 0.984407 | 0.985736 | 17.5912% |
+| Constant / binary | 1.000000 | 1.000093 | 0.0097% |
+| Length / binary | 0.971339 | 0.956824 | 23.8141% |
+| Length / learned | 0.956665 | 0.970669 | 29.1526% |
+
+Learned and length residual norms are respectively 17.4828% and 22.3424% of the binary norm. Their residual cosine is -0.002558. The learned residual's cosine with the binary gradient is -0.077740: orthogonality in advantage space does not imply orthogonality after applying completion gradients.
+
+The [summary](evidence/paper-v2/replay_summary.json), [32-draw ledger](evidence/paper-v2/permutation_draws.csv) and [aggregate result](evidence/paper-v2/replay_result.json) retain full precision. Every plotted gray point comes from that ledger. The full [reproduction package](evidence/paper-v2/paper-evidence.zip) includes protocols, estimator, input manifests, validation and analysis scripts.
+
+### Exact reference and sampled draws
+
+| Rule | Observed squared residual norm | Exact expectation | Observed / expectation |
+|---|---:|---:|---:|
+| Learned | 3.263727e-6 | 3.015403e-6 | 1.082352 |
+| Length | 5.330264e-6 | 2.296266e-6 | 2.321275 |
+
+For learned penalties, the 32 sampled squared norms span 0.8994–1.1500 times the exact expectation; four exceed the observed norm. Their mean is 0.996807 times the exact value. The median full-gradient difference from learned is 24.8318%, with range 22.2634–26.2627%. These are descriptive summaries, not significance tests or statements of equivalence to random assignment.
+
+Length uses a different penalty multiset and therefore a different exact expectation. Its observed ratio does not establish beneficial alignment or statistical exceptionalness. Length also determines the denominator of each sequence-mean gradient. The exact reference conditions on those same gradients; the replay does not isolate the contribution of this coupling. Observed within-group residual-gradient norms were not retained, so an observed within/cross-prompt norm split cannot be recovered from the scalar scatter records.
+
+### What the estimator includes
+
+The estimator differentiates untempered logits, averages valid completion-token score gradients within each completion, and uses a common batch divisor of 1,480. It measures 392 LoRA tensors, containing 161,480,704 parameters. It excludes KL, head-loss gradients, historical policy ratios, clipping and optimizer state. No model update or fresh generation is performed.
+
+The decoded samples were generated at temperature 0.6. Without a sampling correction, this is not an unbiased on-policy estimate. The recovered adapter, base-model revision and tokenizer are pinned for the replay; a generation-time adapter hash was not recorded. Original prompt token IDs were missing, so prompts were reconstructed using the documented template. For 28 completions across 17 prompts, one leftmost prompt token was removed to fit context. All stored completion tokens were preserved. These limits accompany the replay, rather than being repaired by the later provenance checks.
+
+### Earlier subsets
+
+The first recorded 32-group result (cosine 0.981253, without a verified checkpoint hash) is retained only as a historical artifact. A subsequent pinned 32-group pilot preceded the complete replay. Neither subset supplies the main blog results. In particular, the pilot's 20.05% residual norm and 31/32 ranking are superseded for the full sample by 17.48% and 4/32. The paper's Appendix G gives the subset comparison. Full coverage within this saved sample is not independent replication.
+
+## Training history and lifecycle {#training}
+
+The training history contains 2,000 group-level rows, corresponding to groups of 16 rollouts. It preserves binary mean correctness, aggregate penalty/skip readouts, auxiliary loss, and the matrix's off-diagonal norm. It does not preserve rollout-level training rewards, distances, and advantages together. Training-time advantage novelty cannot be reconstructed from these rows.
+
+| Quantity | First 100-step window | Last 100-step window |
+|---|---:|---:|
+| Mean training correctness reward | 0.25875 | 0.63875 |
+| Number of active mixed groups | 94 | 73 |
+| Mean head loss, active groups only | 2.922133 | 1.284210 |
+
+The first and last recorded matrix off-diagonal norms are 0 and 4.200756. These are endpoint values, unlike the window averages above. Logged all-row head-loss means, 2.746805 and 0.937474, include skipped groups. The active-only version avoids that particular denominator change, but still compares different sampled groups.
+
+Reconstructing outcomes gives 163 all-wrong, 1,570 mixed, and 267 all-correct groups. Under the deployed gate, 11,256 of 32,000 rollouts are incorrect members of mixed groups. This is rule/history reconstruction, not a direct log of each rollout's distance penalty.
+
+The historical source audit found trainer-owned projection/metric heads in the optimizer but outside normal policy parameter clearing and clipping. Their auxiliary route was live; their update lifecycle was defective. This is why improving logged quantities are not called evidence of healthy optimization. The article does not assign a causal percentage of the task outcome to the defect.
+
+The old plotting script also hard-coded greedy accuracies at steps 500, 1,000, and 2,000. Intermediate evaluation records were not independently verified for this release. That curve is therefore omitted rather than reconstructed from its plotting constants.
+
+## Locked evaluation versus re-decode {#decode}
+
+| Measurement | Original learned-shaping evaluation | Post-hoc re-decode |
+|---|---:|---:|
+| Mean correctness | 73.85% | 74.35% |
+| Empirical pass@8 | 74.60% | 90.60% |
+| All-wrong groups | 127 | 47 |
+| Mixed groups | 10 | 185 |
+| All-correct groups | 363 | 268 |
+| Prompts with one unique stored parsed answer | 484 | 274 |
+
+Prompt identities are aligned, but the count and parsed-answer distributions differ. The locked artifact lacks raw completion text and token IDs. Therefore the comparison does not establish a raw-token/rollout diversity change. The recorded vLLM stacks differ, but that difference does not identify a cause. The post-hoc geometry remains a description of its own sample, not the locked evaluation or historical training.
+
+## What can be reproduced {#reproduction}
+
+| Level | Release scope |
+|---|---|
+| Algebra and browser illustrations | Locally recomputable, including permutation and zero-vector cases |
+| Saved rewards and distances | CPU audit with bundled records, conventions and source hashes |
+| Full replay arithmetic | CPU analysis of completed GPU outputs; all 185 mixed groups |
+| Model gradients | Completed fixed-checkpoint replay; reproducing requires model weights, stated runtime and GPU |
+| Original extraction and training | Not independently reproduced by rebuilding this website |
+| Corrected matched training | Future work; no completed multi-seed campaign claimed |
+
+[Download the final paper](assets/paper/grpo-reward-shaping.pdf), [complete scientific evidence](evidence/paper-v2/paper-evidence.zip), or [bibliography](evidence/paper-v2/paper-references.bib). The [public code repository](https://anonymous.4open.science/r/grpo-reward-shaping/) is the research artifact; this website supplies the narrative and interactive illustrations.
+
+The [original CPU verification report](evidence/verification_report.md) and [original claim map](evidence/claim_map.json) describe the first audit snapshot, including its then-recorded-only replay. The [version 2 verification](evidence/paper-v2/verification.json) and [current claim map](evidence/paper-v2/claims.json) cover this revision. The original records remain unchanged. Website checks recompute arithmetic from saved outputs; they do not rerun a GPU experiment.
+
+## Direct comparisons and prompt weighting {#pooling}
+
+The length coefficient is one global value: 418.663 / 549,283, approximately 0.000762199, matching the total learned penalty over 650 eligible incorrect completions. Token counts include stored special tokens. Stopping reasons were unavailable, so reaching the length cap is a censoring indicator rather than proof of truncation. Sensitivity definitions and counts are retained in the paper and scientific package.
+
+| Rule | Standardized cosine | Standardized change | Mean-only cosine | Mean-only norm ratio | Mean-only change |
+|---|---:|---:|---:|---:|---:|
+| Learned | 0.9786 | 20.667% | 0.9593 | 1.6734 | 76.785% |
+| Constant | 1.0000 | 0.009% | 0.9837 | 1.6320 | 67.288% |
+| Length | 0.9794 | 20.277% | 0.9325 | 1.7418 | 88.619% |
+
+For each prompt write \(B_j=\alpha_j A_j+W_j\), with \(W_j\perp A_j\). Concatenate the groups and let \(\alpha=A^\top B/\|A\|^2\). The pooled split is
+
+\[
+1-\cos^2(B,A)=\frac{\sum_j\|W_j\|^2}{\|B\|^2}+\frac{\sum_j(\alpha_j-\alpha)^2\|A_j\|^2}{\|B\|^2}.
+\]
+
+The first term measures within-group change; the second measures prompt reweighting. Learned shaping's standardized split is 4.103 + 0.122 = 4.225 percentage points. Under mean-only centering it is 4.886 + 3.083 = 7.969. The per-group angles stay fixed while the squared-norm weights change. The constant control's mean-only total is 3.241%, all from reweighting.
+
+![Energy split from the paper](assets/paper/figures/energy_accounting.svg)
+
+[Original vector PDF](assets/paper/figures/energy_accounting.pdf). The raw six-row table is [geometry.csv](evidence/paper-v2/geometry.csv).
+
+### Learned versus length assignment
+
+Direct standardized shaped-advantage cosine is 0.968444; direct within-group residual cosine is 0.230343. Residuals are constructed per prompt before concatenation. There are 131 defined per-group residual cosines; 54 are undefined (53 single-incorrect groups and one with constant length). No undefined case is assigned a zero cosine.
+
+Among the 132 groups with at least two incorrect completions, learned energy quartiles are approximately [1.05%, 3.05%, 7.46%], and length quartiles [0.34%, 1.32%, 4.04%]. Their maxima are 35.51% and 49.15%. The distributions retain constant scores within this eligible subset. Across all mixed groups, the median coefficient-independent cosine floors are 0.9519 and 0.9731. These post-hoc identities and descriptive comparisons add no significance tests.
+
+[Per-group ledger](evidence/paper-v2/per_group.csv) · [Complete assignment summary](evidence/paper-v2/assignment_summary.json)
+
+## What the distance head learned {#objective}
+
+The documented implementation encodes reasoning-span hidden-state features into a 256-dimensional frozen VAE latent, then applies a learned 256 → 512 → 256 projection with GELU and LayerNorm. A factor \(M\) defines the positive-semidefinite metric \(MM^\top\). The distance is **unsquared**:
+
+\[
+\mathcal D(a,b)=\sqrt{\max((a-b)^\top MM^\top(a-b),0)+10^{-6}}.
+\]
+
+For a correct anchor \(a\), the positive distance \(\mathcal D_a^+\) is to the nearest other correct completion. Incorrect completions supply negative examples:
+
+\[
+\ell_a=-\log\frac{\exp(-\mathcal D_a^+)}{\exp(-\mathcal D_a^+)+\sum_{n\in I_a}\exp(-\mathcal D(a,n))}.
+\]
+
+A lone correct anchor uses positive distance zero. Negative examples are padded with duplicates to the configured count of 16. Negative distances are logits without a further temperature division. Included anchor losses are averaged and weighted by 0.01. Latents, labels and pair selection are detached; gradients reach the projection and metric head. Uniform-outcome groups are skipped.
+
+This describes recovered historical source, including commit 2ebc58a. Recovering that source does not prove the exact executed snapshot or a correct optimizer lifecycle. The objective supervises correct-versus-incorrect separation; it does not label which failure is a better direction for learning. Appendix D of the paper records architecture, selection and provenance in detail.
+
+## Reusable figures {#figures}
+
+The blog adapts the paper's analytic intervention figure, conditional energy distributions and model-gradient figure. Original paper PDFs and SVGs accompany the adapted figures. Conceptual diagrams have editable Excalidraw sources. [Download the Overleaf figure bundle](assets/paper/blog-figures-overleaf.zip): a small LaTeX document with vector figures and captions, ready to upload and compile. This is a figure collection, not a replacement manuscript.

@@ -1,0 +1,81 @@
+{
+  "metadata": {
+    "normalization": "group",
+    "epsilon": 0,
+    "ddof": 0
+  },
+  "records": [
+    {
+      "group_id": "equal",
+      "sample_idx": 0,
+      "R": 1,
+      "shaped_reward": 1
+    },
+    {
+      "group_id": "equal",
+      "sample_idx": 1,
+      "R": 1,
+      "shaped_reward": 1
+    },
+    {
+      "group_id": "equal",
+      "sample_idx": 2,
+      "R": 0,
+      "shaped_reward": -2
+    },
+    {
+      "group_id": "equal",
+      "sample_idx": 3,
+      "R": 0,
+      "shaped_reward": -2
+    },
+    {
+      "group_id": "unequal",
+      "sample_idx": 0,
+      "R": 1,
+      "shaped_reward": 1
+    },
+    {
+      "group_id": "unequal",
+      "sample_idx": 1,
+      "R": 1,
+      "shaped_reward": 1
+    },
+    {
+      "group_id": "unequal",
+      "sample_idx": 2,
+      "R": 0,
+      "shaped_reward": -1
+    },
+    {
+      "group_id": "unequal",
+      "sample_idx": 3,
+      "R": 0,
+      "shaped_reward": -3
+    },
+    {
+      "group_id": "all_wrong",
+      "sample_idx": 0,
+      "R": 0,
+      "shaped_reward": 0
+    },
+    {
+      "group_id": "all_wrong",
+      "sample_idx": 1,
+      "R": 0,
+      "shaped_reward": 0
+    },
+    {
+      "group_id": "all_wrong",
+      "sample_idx": 2,
+      "R": 0,
+      "shaped_reward": 0
+    },
+    {
+      "group_id": "all_wrong",
+      "sample_idx": 3,
+      "R": 0,
+      "shaped_reward": 0
+    }
+  ]
+}

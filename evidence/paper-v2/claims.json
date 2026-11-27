@@ -1,0 +1,50 @@
+{
+  "version": "2.0",
+  "claims": [
+    {
+      "claim": "Learned residual norm 17.48%; full-gradient cosine 0.9844 and change 17.59%",
+      "source": "replay_summary.json",
+      "keys": [
+        "exact_reference.learned",
+        "primary.learned"
+      ],
+      "cohort": "185 mixed test groups; 1480 completions; reconstructed prompts"
+    },
+    {
+      "claim": "32 shuffled assignments: median full-gradient difference 24.83%",
+      "source": "permutation_draws.csv",
+      "definition": "Difference / learned full-gradient norm; within-incorrect permutations"
+    },
+    {
+      "claim": "Squared norm / exact expectation: learned 1.0824, length 2.3213",
+      "source": "replay_summary.json",
+      "keys": [
+        "exact_reference"
+      ],
+      "limit": "Separate own-rule expectations. No sampled length shuffles or significance claim."
+    },
+    {
+      "claim": "Learned/length advantage cosine .9684, within-group residual cosine .2303",
+      "source": "assignment_summary.json",
+      "keys": [
+        "normalizations.std.global_advantage_comparison",
+        "normalizations.std.global_residual_comparison"
+      ]
+    },
+    {
+      "claim": "132/500 structural opportunity; conditional medians 3.05% and 1.32%",
+      "source": "per_group.csv",
+      "definition": "Mixed groups with at least two incorrect completions; constant scores retained"
+    },
+    {
+      "claim": "Earlier results, AUROC, training summaries",
+      "source": "../claim_map.json",
+      "limit": "Original cohort definitions retained; earlier replay superseded by full sample"
+    },
+    {
+      "claim": "Normalization, permutation and coefficient-floor identities",
+      "source": "../../assets/paper/grpo-reward-shaping.pdf",
+      "definition": "Propositions and corollaries; standard projection/permutation mathematics"
+    }
+  ]
+}

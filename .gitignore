@@ -1,0 +1,12 @@
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+.preview/
+dist/
+release/
+BLOG_IMPLEMENTATION_PLAN.md
+PROGRESS.md
+
+analysis/
+MATH4AI_2027_CPU_EXPERIMENT_PROTOCOL.md

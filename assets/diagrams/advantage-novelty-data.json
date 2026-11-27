@@ -1,0 +1,754 @@
+{
+  "source": "evidence/inputs/geometry_records.json",
+  "beta": 0.1,
+  "epsilon": 0.0001,
+  "ddof": 0,
+  "n_all_groups": 500,
+  "n_eligible_groups": 185,
+  "median_percent": 1.3459555849839488,
+  "global_cosine": 0.978645951663932,
+  "global_energy_percent": 4.225210129179691,
+  "relative_change_percent": 20.666885877813915,
+  "groups": [
+    {
+      "group_id": "test/algebra/1072.json",
+      "orthogonal_energy_percent": 5.788990434784225
+    },
+    {
+      "group_id": "test/algebra/1078.json",
+      "orthogonal_energy_percent": 1.1102230246251565e-13
+    },
+    {
+      "group_id": "test/algebra/1143.json",
+      "orthogonal_energy_percent": 0.782890277747772
+    },
+    {
+      "group_id": "test/algebra/1184.json",
+      "orthogonal_energy_percent": 13.093964892572274
+    },
+    {
+      "group_id": "test/algebra/1343.json",
+      "orthogonal_energy_percent": 4.440892098500626e-14
+    },
+    {
+      "group_id": "test/algebra/1349.json",
+      "orthogonal_energy_percent": 2.220446049250313e-14
+    },
+    {
+      "group_id": "test/algebra/1553.json",
+      "orthogonal_energy_percent": 4.440892098500626e-14
+    },
+    {
+      "group_id": "test/algebra/1787.json",
+      "orthogonal_energy_percent": 0.0
+    },
+    {
+      "group_id": "test/algebra/1837.json",
+      "orthogonal_energy_percent": 3.2888498951403666
+    },
+    {
+      "group_id": "test/algebra/1937.json",
+      "orthogonal_energy_percent": 3.850544116139709
+    },
+    {
+      "group_id": "test/algebra/2036.json",
+      "orthogonal_energy_percent": 4.440892098500626e-14
+    },
+    {
+      "group_id": "test/algebra/2176.json",
+      "orthogonal_energy_percent": 0.1842224720612129
+    },
+    {
+      "group_id": "test/algebra/2232.json",
+      "orthogonal_energy_percent": 0.19748508678251175
+    },
+    {
+      "group_id": "test/algebra/2264.json",
+      "orthogonal_energy_percent": 2.220446049250313e-14
+    },
+    {
+      "group_id": "test/algebra/2277.json",
+      "orthogonal_energy_percent": 0.5395924178522082
+    },
+    {
+      "group_id": "test/algebra/2427.json",
+      "orthogonal_energy_percent": 3.02191419412271
+    },
+    {
+      "group_id": "test/algebra/2517.json",
+      "orthogonal_energy_percent": 0.0002542032591645871
+    },
+    {
+      "group_id": "test/algebra/2626.json",
+      "orthogonal_energy_percent": 1.6395569120012388
+    },
+    {
+      "group_id": "test/algebra/2700.json",
+      "orthogonal_energy_percent": 2.7533819512697733
+    },
+    {
+      "group_id": "test/algebra/2735.json",
+      "orthogonal_energy_percent": 0.0
+    },
+    {
+      "group_id": "test/algebra/276.json",
+      "orthogonal_energy_percent": 2.220446049250313e-14
+    },
+    {
+      "group_id": "test/algebra/2779.json",
+      "orthogonal_energy_percent": 0.0
+    },
+    {
+      "group_id": "test/algebra/2780.json",
+      "orthogonal_energy_percent": 0.6905118030814394
+    },
+    {
+      "group_id": "test/algebra/529.json",
+      "orthogonal_energy_percent": 4.440892098500626e-14
+    },
+    {
+      "group_id": "test/algebra/661.json",
+      "orthogonal_energy_percent": 0.1474197960521173
+    },
+    {
+      "group_id": "test/algebra/686.json",
+      "orthogonal_energy_percent": 1.6722744189708427
+    },
+    {
+      "group_id": "test/algebra/722.json",
+      "orthogonal_energy_percent": 4.440892098500626e-14
+    },
+    {
+      "group_id": "test/algebra/776.json",
+      "orthogonal_energy_percent": 1.703979052206206
+    },
+    {
+      "group_id": "test/algebra/892.json",
+      "orthogonal_energy_percent": 0.0
+    },
+    {
+      "group_id": "test/counting_and_probability/10.json",
+      "orthogonal_energy_percent": 3.9505073214866515
+    },
+    {
+      "group_id": "test/counting_and_probability/1003.json",
+      "orthogonal_energy_percent": 25.78721739913631
+    },
+    {
+      "group_id": "test/counting_and_probability/1060.json",
+      "orthogonal_energy_percent": 0.7318004744319984
+    },
+    {
+      "group_id": "test/counting_and_probability/159.json",
+      "orthogonal_energy_percent": 0.0
+    },
+    {
+      "group_id": "test/counting_and_probability/188.json",
+      "orthogonal_energy_percent": 30.681165224052307
+    },
+    {
+      "group_id": "test/counting_and_probability/199.json",
+      "orthogonal_energy_percent": 6.434544583994207
+    },
+    {
+      "group_id": "test/counting_and_probability/230.json",
+      "orthogonal_energy_percent": 2.220446049250313e-14
+    },
+    {
+      "group_id": "test/counting_and_probability/238.json",
+      "orthogonal_energy_percent": 6.461360049910391
+    },
+    {
+      "group_id": "test/counting_and_probability/282.json",
+      "orthogonal_energy_percent": 0.26391845009503534
+    },
+    {
+      "group_id": "test/counting_and_probability/377.json",
+      "orthogonal_energy_percent": 4.610710048415612
+    },
+    {
+      "group_id": "test/counting_and_probability/51.json",
+      "orthogonal_energy_percent": 11.722481696247888
+    },
+    {
+      "group_id": "test/counting_and_probability/525.json",
+      "orthogonal_energy_percent": 6.942180678251264
+    },
+    {
+      "group_id": "test/counting_and_probability/731.json",
+      "orthogonal_energy_percent": 19.10249081827614
+    },
+    {
+      "group_id": "test/counting_and_probability/765.json",
+      "orthogonal_energy_percent": 7.4066846387223055
+    },
+    {
+      "group_id": "test/counting_and_probability/870.json",
+      "orthogonal_energy_percent": 0.14415627398001174
+    },
+    {
+      "group_id": "test/geometry/1097.json",
+      "orthogonal_energy_percent": 15.768584660149877
+    },
+    {
+      "group_id": "test/geometry/183.json",
+      "orthogonal_energy_percent": 7.638263587122285
+    },
+    {
+      "group_id": "test/geometry/221.json",
+      "orthogonal_energy_percent": 8.881784197001252e-14
+    },
+    {
+      "group_id": "test/geometry/226.json",
+      "orthogonal_energy_percent": 0.0
+    },
+    {
+      "group_id": "test/geometry/229.json",
+      "orthogonal_energy_percent": 24.47695339284962
+    },
+    {
+      "group_id": "test/geometry/283.json",
+      "orthogonal_energy_percent": 6.4520694765461295
+    },
+    {
+      "group_id": "test/geometry/434.json",
+      "orthogonal_energy_percent": 0.1936045684965748
+    },
+    {
+      "group_id": "test/geometry/465.json",
+      "orthogonal_energy_percent": 10.317688849973317
+    },
+    {
+      "group_id": "test/geometry/547.json",
+      "orthogonal_energy_percent": 17.8886553196401
+    },
+    {
+      "group_id": "test/geometry/615.json",
+      "orthogonal_energy_percent": 0.0
+    },
+    {
+      "group_id": "test/geometry/627.json",
+      "orthogonal_energy_percent": 0.0
+    },
+    {
+      "group_id": "test/geometry/65.json",
+      "orthogonal_energy_percent": 1.0010422178108325
+    },
+    {
+      "group_id": "test/geometry/686.json",
+      "orthogonal_energy_percent": 8.642850095858535
+    },
+    {
+      "group_id": "test/geometry/702.json",
+      "orthogonal_energy_percent": 5.985514951177584
+    },
+    {
+      "group_id": "test/geometry/795.json",
+      "orthogonal_energy_percent": 0.6063338852351108
+    },
+    {
+      "group_id": "test/geometry/826.json",
+      "orthogonal_energy_percent": 19.872396610249965
+    },
+    {
+      "group_id": "test/intermediate_algebra/1000.json",
+      "orthogonal_energy_percent": 4.440892098500626e-14
+    },
+    {
+      "group_id": "test/intermediate_algebra/101.json",
+      "orthogonal_energy_percent": 2.220446049250313e-14
+    },
+    {
+      "group_id": "test/intermediate_algebra/102.json",
+      "orthogonal_energy_percent": 0.9349793270373219
+    },
+    {
+      "group_id": "test/intermediate_algebra/1063.json",
+      "orthogonal_energy_percent": 8.257271716832438
+    },
+    {
+      "group_id": "test/intermediate_algebra/1102.json",
+      "orthogonal_energy_percent": 2.4918495862507384
+    },
+    {
+      "group_id": "test/intermediate_algebra/1111.json",
+      "orthogonal_energy_percent": 0.0
+    },
+    {
+      "group_id": "test/intermediate_algebra/121.json",
+      "orthogonal_energy_percent": 2.220446049250313e-14
+    },
+    {
+      "group_id": "test/intermediate_algebra/1210.json",
+      "orthogonal_energy_percent": 1.3049289954271792
+    },
+    {
+      "group_id": "test/intermediate_algebra/128.json",
+      "orthogonal_energy_percent": 4.110929251528194
+    },
+    {
+      "group_id": "test/intermediate_algebra/1350.json",
+      "orthogonal_energy_percent": 21.48408307549543
+    },
+    {
+      "group_id": "test/intermediate_algebra/1354.json",
+      "orthogonal_energy_percent": 3.448518402800793
+    },
+    {
+      "group_id": "test/intermediate_algebra/1388.json",
+      "orthogonal_energy_percent": 2.5101530710117004
+    },
+    {
+      "group_id": "test/intermediate_algebra/1405.json",
+      "orthogonal_energy_percent": 0.0
+    },
+    {
+      "group_id": "test/intermediate_algebra/1407.json",
+      "orthogonal_energy_percent": 4.440892098500626e-14
+    },
+    {
+      "group_id": "test/intermediate_algebra/1408.json",
+      "orthogonal_energy_percent": 8.368115771767693
+    },
+    {
+      "group_id": "test/intermediate_algebra/1454.json",
+      "orthogonal_energy_percent": 7.278483931645285
+    },
+    {
+      "group_id": "test/intermediate_algebra/1508.json",
+      "orthogonal_energy_percent": 0.3950267172716626
+    },
+    {
+      "group_id": "test/intermediate_algebra/1544.json",
+      "orthogonal_energy_percent": 5.755042385378662
+    },
+    {
+      "group_id": "test/intermediate_algebra/1555.json",
+      "orthogonal_energy_percent": 0.5460784231441806
+    },
+    {
+      "group_id": "test/intermediate_algebra/1566.json",
+      "orthogonal_energy_percent": 2.220446049250313e-14
+    },
+    {
+      "group_id": "test/intermediate_algebra/158.json",
+      "orthogonal_energy_percent": 0.05937300642738785
+    },
+    {
+      "group_id": "test/intermediate_algebra/1791.json",
+      "orthogonal_energy_percent": 2.220446049250313e-14
+    },
+    {
+      "group_id": "test/intermediate_algebra/1797.json",
+      "orthogonal_energy_percent": 6.5095364927141075
+    },
+    {
+      "group_id": "test/intermediate_algebra/183.json",
+      "orthogonal_energy_percent": 2.244405755608514
+    },
+    {
+      "group_id": "test/intermediate_algebra/1837.json",
+      "orthogonal_energy_percent": 0.11389224481695992
+    },
+    {
+      "group_id": "test/intermediate_algebra/1992.json",
+      "orthogonal_energy_percent": 1.4181850198384582
+    },
+    {
+      "group_id": "test/intermediate_algebra/2022.json",
+      "orthogonal_energy_percent": 2.220446049250313e-14
+    },
+    {
+      "group_id": "test/intermediate_algebra/2046.json",
+      "orthogonal_energy_percent": 1.5261077299085213
+    },
+    {
+      "group_id": "test/intermediate_algebra/2146.json",
+      "orthogonal_energy_percent": 1.070926082342727
+    },
+    {
+      "group_id": "test/intermediate_algebra/2196.json",
+      "orthogonal_energy_percent": 9.194338253809253
+    },
+    {
+      "group_id": "test/intermediate_algebra/362.json",
+      "orthogonal_energy_percent": 1.6296288325054142
+    },
+    {
+      "group_id": "test/intermediate_algebra/428.json",
+      "orthogonal_energy_percent": 0.0
+    },
+    {
+      "group_id": "test/intermediate_algebra/47.json",
+      "orthogonal_energy_percent": 0.0
+    },
+    {
+      "group_id": "test/intermediate_algebra/582.json",
+      "orthogonal_energy_percent": 4.17682673359846
+    },
+    {
+      "group_id": "test/intermediate_algebra/607.json",
+      "orthogonal_energy_percent": 5.551561227611801
+    },
+    {
+      "group_id": "test/intermediate_algebra/754.json",
+      "orthogonal_energy_percent": 2.0758285257156506
+    },
+    {
+      "group_id": "test/intermediate_algebra/860.json",
+      "orthogonal_energy_percent": 0.42464909142990725
+    },
+    {
+      "group_id": "test/intermediate_algebra/90.json",
+      "orthogonal_energy_percent": 0.3051709572872707
+    },
+    {
+      "group_id": "test/intermediate_algebra/955.json",
+      "orthogonal_energy_percent": 21.63723477757533
+    },
+    {
+      "group_id": "test/intermediate_algebra/966.json",
+      "orthogonal_energy_percent": 0.0
+    },
+    {
+      "group_id": "test/intermediate_algebra/991.json",
+      "orthogonal_energy_percent": 1.4531018354274727
+    },
+    {
+      "group_id": "test/number_theory/1000.json",
+      "orthogonal_energy_percent": 0.8231340959950595
+    },
+    {
+      "group_id": "test/number_theory/1055.json",
+      "orthogonal_energy_percent": 3.3376280039961737
+    },
+    {
+      "group_id": "test/number_theory/1090.json",
+      "orthogonal_energy_percent": 8.145040144088355
+    },
+    {
+      "group_id": "test/number_theory/1172.json",
+      "orthogonal_energy_percent": 4.440892098500626e-14
+    },
+    {
+      "group_id": "test/number_theory/1185.json",
+      "orthogonal_energy_percent": 2.220446049250313e-14
+    },
+    {
+      "group_id": "test/number_theory/13.json",
+      "orthogonal_energy_percent": 2.684831390461029
+    },
+    {
+      "group_id": "test/number_theory/149.json",
+      "orthogonal_energy_percent": 2.220446049250313e-14
+    },
+    {
+      "group_id": "test/number_theory/183.json",
+      "orthogonal_energy_percent": 3.9147700700901678
+    },
+    {
+      "group_id": "test/number_theory/203.json",
+      "orthogonal_energy_percent": 1.3558730908418637
+    },
+    {
+      "group_id": "test/number_theory/22.json",
+      "orthogonal_energy_percent": 0.5417366989726946
+    },
+    {
+      "group_id": "test/number_theory/357.json",
+      "orthogonal_energy_percent": 6.944902013459697
+    },
+    {
+      "group_id": "test/number_theory/368.json",
+      "orthogonal_energy_percent": 0.6266953016491383
+    },
+    {
+      "group_id": "test/number_theory/417.json",
+      "orthogonal_energy_percent": 0.0
+    },
+    {
+      "group_id": "test/number_theory/488.json",
+      "orthogonal_energy_percent": 13.27045483941337
+    },
+    {
+      "group_id": "test/number_theory/516.json",
+      "orthogonal_energy_percent": 2.382984277098077
+    },
+    {
+      "group_id": "test/number_theory/533.json",
+      "orthogonal_energy_percent": 6.309877141763421
+    },
+    {
+      "group_id": "test/number_theory/634.json",
+      "orthogonal_energy_percent": 1.910418030929728
+    },
+    {
+      "group_id": "test/number_theory/679.json",
+      "orthogonal_energy_percent": 27.476329278135314
+    },
+    {
+      "group_id": "test/number_theory/737.json",
+      "orthogonal_energy_percent": 2.220446049250313e-14
+    },
+    {
+      "group_id": "test/number_theory/753.json",
+      "orthogonal_energy_percent": 0.00040101209285436923
+    },
+    {
+      "group_id": "test/number_theory/769.json",
+      "orthogonal_energy_percent": 3.0800858633795225
+    },
+    {
+      "group_id": "test/number_theory/820.json",
+      "orthogonal_energy_percent": 5.3268922372528005
+    },
+    {
+      "group_id": "test/number_theory/838.json",
+      "orthogonal_energy_percent": 2.220446049250313e-14
+    },
+    {
+      "group_id": "test/number_theory/864.json",
+      "orthogonal_energy_percent": 1.7452266570498032
+    },
+    {
+      "group_id": "test/number_theory/911.json",
+      "orthogonal_energy_percent": 6.743073720405313
+    },
+    {
+      "group_id": "test/number_theory/914.json",
+      "orthogonal_energy_percent": 0.0
+    },
+    {
+      "group_id": "test/number_theory/928.json",
+      "orthogonal_energy_percent": 3.5262511637790483
+    },
+    {
+      "group_id": "test/prealgebra/1003.json",
+      "orthogonal_energy_percent": 6.410381588422098
+    },
+    {
+      "group_id": "test/prealgebra/1139.json",
+      "orthogonal_energy_percent": 0.9919428715121081
+    },
+    {
+      "group_id": "test/prealgebra/1252.json",
+      "orthogonal_energy_percent": 0.826124896847269
+    },
+    {
+      "group_id": "test/prealgebra/1436.json",
+      "orthogonal_energy_percent": 1.9182074174842634
+    },
+    {
+      "group_id": "test/prealgebra/1512.json",
+      "orthogonal_energy_percent": 4.440892098500626e-14
+    },
+    {
+      "group_id": "test/prealgebra/1572.json",
+      "orthogonal_energy_percent": 0.0
+    },
+    {
+      "group_id": "test/prealgebra/1640.json",
+      "orthogonal_energy_percent": 4.440892098500626e-14
+    },
+    {
+      "group_id": "test/prealgebra/1655.json",
+      "orthogonal_energy_percent": 0.1088940699462082
+    },
+    {
+      "group_id": "test/prealgebra/1733.json",
+      "orthogonal_energy_percent": 19.1711971675501
+    },
+    {
+      "group_id": "test/prealgebra/1804.json",
+      "orthogonal_energy_percent": 0.06452184531905436
+    },
+    {
+      "group_id": "test/prealgebra/1840.json",
+      "orthogonal_energy_percent": 0.0
+    },
+    {
+      "group_id": "test/prealgebra/1865.json",
+      "orthogonal_energy_percent": 0.2477910849992604
+    },
+    {
+      "group_id": "test/prealgebra/1908.json",
+      "orthogonal_energy_percent": 6.661338147750939e-14
+    },
+    {
+      "group_id": "test/prealgebra/1930.json",
+      "orthogonal_energy_percent": 8.671604902538677
+    },
+    {
+      "group_id": "test/prealgebra/1961.json",
+      "orthogonal_energy_percent": 0.0
+    },
+    {
+      "group_id": "test/prealgebra/1995.json",
+      "orthogonal_energy_percent": 0.0
+    },
+    {
+      "group_id": "test/prealgebra/2037.json",
+      "orthogonal_energy_percent": 1.2544672684673186
+    },
+    {
+      "group_id": "test/prealgebra/2066.json",
+      "orthogonal_energy_percent": 15.172377444923423
+    },
+    {
+      "group_id": "test/prealgebra/2086.json",
+      "orthogonal_energy_percent": 0.0
+    },
+    {
+      "group_id": "test/prealgebra/378.json",
+      "orthogonal_energy_percent": 0.14161111760604417
+    },
+    {
+      "group_id": "test/prealgebra/465.json",
+      "orthogonal_energy_percent": 2.220446049250313e-14
+    },
+    {
+      "group_id": "test/prealgebra/631.json",
+      "orthogonal_energy_percent": 1.7449119854127004
+    },
+    {
+      "group_id": "test/prealgebra/846.json",
+      "orthogonal_energy_percent": 10.780682010746256
+    },
+    {
+      "group_id": "test/prealgebra/914.json",
+      "orthogonal_energy_percent": 3.2356525105580625
+    },
+    {
+      "group_id": "test/prealgebra/951.json",
+      "orthogonal_energy_percent": 3.7119520588866584
+    },
+    {
+      "group_id": "test/prealgebra/996.json",
+      "orthogonal_energy_percent": 2.220446049250313e-14
+    },
+    {
+      "group_id": "test/precalculus/1056.json",
+      "orthogonal_energy_percent": 11.310330274013157
+    },
+    {
+      "group_id": "test/precalculus/1082.json",
+      "orthogonal_energy_percent": 6.355478394592917
+    },
+    {
+      "group_id": "test/precalculus/1133.json",
+      "orthogonal_energy_percent": 12.639439499632864
+    },
+    {
+      "group_id": "test/precalculus/1146.json",
+      "orthogonal_energy_percent": 35.51009098246165
+    },
+    {
+      "group_id": "test/precalculus/117.json",
+      "orthogonal_energy_percent": 1.588296601124417
+    },
+    {
+      "group_id": "test/precalculus/1172.json",
+      "orthogonal_energy_percent": 1.239895020449422
+    },
+    {
+      "group_id": "test/precalculus/1199.json",
+      "orthogonal_energy_percent": 0.6081104487498767
+    },
+    {
+      "group_id": "test/precalculus/1201.json",
+      "orthogonal_energy_percent": 30.3717220211109
+    },
+    {
+      "group_id": "test/precalculus/1202.json",
+      "orthogonal_energy_percent": 1.08922864453177
+    },
+    {
+      "group_id": "test/precalculus/1252.json",
+      "orthogonal_energy_percent": 4.440892098500626e-14
+    },
+    {
+      "group_id": "test/precalculus/1291.json",
+      "orthogonal_energy_percent": 1.3459555849839488
+    },
+    {
+      "group_id": "test/precalculus/1300.json",
+      "orthogonal_energy_percent": 4.440892098500626e-14
+    },
+    {
+      "group_id": "test/precalculus/1303.json",
+      "orthogonal_energy_percent": 2.267081416358818
+    },
+    {
+      "group_id": "test/precalculus/1313.json",
+      "orthogonal_energy_percent": 1.5576101851646929
+    },
+    {
+      "group_id": "test/precalculus/145.json",
+      "orthogonal_energy_percent": 6.661338147750939e-14
+    },
+    {
+      "group_id": "test/precalculus/263.json",
+      "orthogonal_energy_percent": 1.4790580765484562
+    },
+    {
+      "group_id": "test/precalculus/285.json",
+      "orthogonal_energy_percent": 8.007733879164025
+    },
+    {
+      "group_id": "test/precalculus/323.json",
+      "orthogonal_energy_percent": 0.29292430241592005
+    },
+    {
+      "group_id": "test/precalculus/398.json",
+      "orthogonal_energy_percent": 0.0
+    },
+    {
+      "group_id": "test/precalculus/43.json",
+      "orthogonal_energy_percent": 0.0
+    },
+    {
+      "group_id": "test/precalculus/44.json",
+      "orthogonal_energy_percent": 5.327225953004799
+    },
+    {
+      "group_id": "test/precalculus/659.json",
+      "orthogonal_energy_percent": 8.189903947242916
+    },
+    {
+      "group_id": "test/precalculus/675.json",
+      "orthogonal_energy_percent": 1.3089457730202758
+    },
+    {
+      "group_id": "test/precalculus/681.json",
+      "orthogonal_energy_percent": 1.967489836879699
+    },
+    {
+      "group_id": "test/precalculus/703.json",
+      "orthogonal_energy_percent": 1.7820169104244776
+    },
+    {
+      "group_id": "test/precalculus/742.json",
+      "orthogonal_energy_percent": 10.94519880063487
+    },
+    {
+      "group_id": "test/precalculus/801.json",
+      "orthogonal_energy_percent": 10.826605684888158
+    },
+    {
+      "group_id": "test/precalculus/826.json",
+      "orthogonal_energy_percent": 8.713743992936763
+    },
+    {
+      "group_id": "test/precalculus/927.json",
+      "orthogonal_energy_percent": 0.06839732591177317
+    },
+    {
+      "group_id": "test/precalculus/989.json",
+      "orthogonal_energy_percent": 4.765639258881171
+    },
+    {
+      "group_id": "test/precalculus/990.json",
+      "orthogonal_energy_percent": 6.100876632647734
+    }
+  ]
+}
