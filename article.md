@@ -14,7 +14,7 @@ The useful question became what the score changed after GRPO normalized the rewa
 |---|---:|
 | Binary-reward GRPO | 74.88% |
 | Learned-distance shaping | 73.85% |
-| Nearest-expert MSE, with Oracle-augmented references | 79.58% |
+| Nearest-expert MSE (different training route; Oracle-augmented references) | 79.58% |
 
 <p class="table-note">500 MATH-500 prompts, eight completions each; one training seed per method. Learned shaping minus GRPO: −1.03 percentage points, with a paired-prompt-bootstrap 95% interval of [−4.35, +2.30]. This interval describes evaluation-prompt uncertainty, not variation across training seeds. The nearest-expert method also changes the reference pool and training route. <a href="evidence.html#performance">Comparison details</a>.</p>
 
@@ -236,4 +236,4 @@ This applies as a design question to format rewards, length penalties, and judge
 
 The next learning experiment would compare binary rewards, corrected learned shaping, shuffled learned shaping and fixed squared-Euclidean shaping with the same references and eligibility rule. Matched training seeds and independent task evaluation would test which assignment helps. Checkpoint and group-size studies would test how the opportunity changes during learning. Those experiments remain future work.
 
-Before another training run, I would want to know which distinctions the reward preserves after normalization and which completions receive the resulting credit. The calculations here make those questions inspectable. Testing whether that credit teaches better reasoning is the next experiment.
+Predictive scores can be actionable. Predicting correctness alone does not tell us whether they assign useful credit. Before another training run, I would want to know which distinctions survive normalization and which completions receive that credit. The calculations here make those questions inspectable; testing whether the assignment improves reasoning is the next experiment.
