@@ -76,9 +76,10 @@ def references():
 def citation():
     year=(CFG.get('publication_date') or CFG['prepared_date'])[:4]
     pubdate=CFG.get('publication_date') or CFG.get('public_url_verified')
-    bib='@misc{saha'+year+'predictive,\n  author = {Saha, Pritish},\n  title = {Predictive Is Not Actionable: A Mechanism Audit of Latent Reward Shaping in {GRPO}},\n  year = {'+year+'},\n  howpublished = {Technical research note},\n'+('  url = {'+CFG['canonical_url']+'},\n' if pubdate else '')+'  note = {Version '+CFG['version']+('}' if pubdate else '; prepared November 2026}')+'\n}\n'
+    citation_title=CFG['title']+': '+CFG['subtitle'].rstrip('.')
+    bib='@misc{saha'+year+'predictive,\n  author = {Saha, Pritish},\n  title = {'+citation_title.replace('GRPO','{GRPO}')+'},\n  year = {'+year+'},\n  howpublished = {Technical research note},\n'+('  url = {'+CFG['canonical_url']+'},\n' if pubdate else '')+'  note = {Version '+CFG['version']+('}' if pubdate else '; prepared November 2026}')+'\n}\n'
     (ROOT/'citation.bib').write_text(bib,encoding='utf-8')
-    return '<div class="citation" id="cite"><h3>Cite this post</h3><p class="small">Pritish Saha. <em>Predictive Is Not Actionable: A Mechanism Audit of Latent Reward Shaping in GRPO.</em> '+year+'.</p><details><summary>BibTeX</summary><pre id="citation-text">'+html.escape(bib)+'</pre><button id="copy-citation">Copy BibTeX</button></details></div>'
+    return '<div class="citation" id="cite"><h3>Cite this post</h3><p class="small">Pritish Saha. <em>'+html.escape(citation_title)+'.</em> '+year+'.</p><details><summary>BibTeX</summary><pre id="citation-text">'+html.escape(bib)+'</pre><button id="copy-citation">Copy BibTeX</button></details></div>'
 
 def main():
     source=(ROOT/'article.md').read_text(encoding='utf-8')

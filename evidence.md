@@ -2,6 +2,8 @@
 
 These notes give the sample definitions, calculations and experimental details behind the article. The [research repository](https://github.com/PritishSaha92/grpo-reward-shaping) contains the code, numerical records and verification reports.
 
+To reproduce the saved calculations, follow the repository's [CPU quickstart](https://github.com/PritishSaha92/grpo-reward-shaping#readme). It checks input hashes, reruns the analyses and compares the resulting data with explicit numerical tolerances, allowing Windows and Unix line endings. This requires neither a GPU nor model weights. [Repeating the model replay](https://github.com/PritishSaha92/grpo-reward-shaping/blob/main/docs/MODEL_REPLAY.md) is a separate task requiring access to the pinned checkpoint; the guide gives its location and access limits.
+
 ## Historical task comparison {#performance}
 
 The main table uses the locked seed-0 MATH-500 evaluation: 500 aligned prompts and eight samples per prompt. Mean correctness is the average of each prompt's fraction correct. Empirical pass@8 is the fraction with at least one correct sample; these are not interchangeable metrics.

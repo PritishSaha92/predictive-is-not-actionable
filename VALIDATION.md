@@ -1,4 +1,11 @@
-# Version 2.3 validation
+# Version 2.5 validation
+
+The November 28 final polish synchronizes the revised paper, explains the
+research repository's portable CPU comparisons on the methods page, and aligns
+the blog citation with its displayed title and subtitle. The paper and blog
+retain their separate titles. Scientific values and interactive calculations
+are unchanged. The repository documents exact input hashes, numerical output
+tolerances and checkpoint access separately.
 
 Updated 28 November 2026. This revision incorporates the final paper and the completed 185-group model-gradient replay. It does not rerun GPU computation or training.
 
