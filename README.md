@@ -1,41 +1,26 @@
 # Predictive Is Not Actionable
 
-An illustrated research note by Pritish Saha, accompanying **What Survives Group Normalization? A Credit-Assignment Audit of Reward Shaping in GRPO**.
+An illustrated research note by Pritish Saha about reward shaping in GRPO: what a score predicts, what survives normalization, and which completions receive credit.
 
-Open `index.html` directly, or serve the folder. The finished site needs no API, GPU, build server or runtime CDN. Version 2.5 follows the final paper through outcome separation, surviving advantage variation, assignment-sensitive gradients, and the complete 185-group replay.
+[Read the article](https://pritishsaha92.github.io/predictive-is-not-actionable/) | [Paper](assets/paper/grpo-reward-shaping.pdf) | [Research code and results](https://github.com/PritishSaha92/grpo-reward-shaping) | [Methods and data](https://pritishsaha92.github.io/predictive-is-not-actionable/evidence.html)
 
-## Read and explore
+The article accompanies **What Survives Group Normalization? A Credit-Assignment Audit of Reward Shaping in GRPO**. A four-completion calculator and a penalty-swap example explain the mathematics. The record inspectors let readers explore the saved advantages and the complete 185-group model-gradient replay.
 
-- Eight short sections, paper references at the end, and optional methods notes.
-- Seven figure families with desktop/mobile SVG and PDF exports; three editable Excalidraw diagrams.
-- Reward-normalization calculator with guided playback, side-by-side penalty-assignment example with a reader-controlled swap, 185-group record inspector and selectable measured plots for all 32 shuffles.
-- Locally rendered LaTeX equations, HTML/MathML, local fonts, static fallbacks and print styles.
-- Final paper PDF, complete scientific evidence archive, CPU companion, and a self-contained Overleaf figure collection.
-
-All numerical browser controls operate locally. The assignment example is synthetic; the inspectors display saved observations. There are no hidden model calls or simulated training results.
+The examples are labelled as illustrations; the empirical plots use recorded results. The replay measures how assignments change gradients. Whether they improve learning remains an open question.
 
 ## Preview
+
+Open `index.html`, or serve the site locally:
 
 ```sh
 node tools/server.cjs
 ```
 
-Visit `http://127.0.0.1:8080/`. Stop with Ctrl+C. The server listens only on localhost and also supports `/grpo-mechanism-audit/` to check subpath hosting. Opening `index.html` directly works too.
+Visit `http://127.0.0.1:8080/`. The published pages include their equations, fonts and scripts, so reading the article needs no build step. The site can be hosted from the repository root with GitHub Pages.
 
-## Push and host
+## Edit and rebuild
 
-Use the contents of `release/grpo-mechanism-audit.zip` as the new website repository. **Do not push the research working directory**: its `analysis/` folder contains private working material and large experiment files. The release ZIP uses an explicit allowlist.
-
-1. The canonical URL is already set to `https://pritishsaha92.github.io/predictive-is-not-actionable/`. The byline records the revision date; the original publication date has not been invented.
-2. The checked release is also copied into the existing Git repository at `release/ready-to-push-v2.0`. Its folder name is retained, but its contents are version 2.5. Review, commit and push those changes manually. The ZIP contains the same site files.
-3. For GitHub Pages, publish the branch root. No server-side build is required.
-4. After pushing, test the calculator, assignment swap, both record selectors, an equation, paper/figure downloads and citation URL at the public address.
-
-The public blog and research repository are linked from the current manuscript. A local change does not refresh an anonymous repository: push the source repository, then verify the anonymous service's current snapshot.
-
-## Rebuild
-
-Python 3.12 and Node 18 or later were used for this build. Install dependencies only to edit, rebuild or test; the generated pages need neither runtime.
+Python 3.12 and Node 18 or later were used to build the site.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -45,24 +30,21 @@ python tools/package_figures.py
 python tools/build_site.py
 ```
 
-`article.md` is the prose source. `site.json` contains publication metadata. `assets/style.css` and `assets/interactives.css` control presentation. `tools/build_figures.py` creates the original conceptual scenes and calls `build_revision_figures.py` for the paper additions. Editing generated SVGs or Excalidraw scenes directly requires keeping their generator/export versions consistent.
-
-Math uses `\(...\)` and `\[...\]`, rendered locally by bundled KaTeX. Figure data live in `evidence/paper-v2/`; full scientific reproduction scripts are in the accompanying `paper-evidence.zip`. The Overleaf ZIP contains `main.tex`, captions and seven vector PDFs; compile with pdfLaTeX, without shell escape.
-
 | Path | Contents |
 |---|---|
-| `index.html`, `article.md` | Article and editable source |
-| `evidence.html` | Cohorts, methods and experimental details |
-| `companion/` | Generic grouped-reward CPU tool; guide is in supporting notes |
-| `assets/diagrams/` | Desktop/mobile figures and editable scenes |
-| `assets/paper/` | Final manuscript, original paper figure exports and Overleaf collection |
-| `assets/assignment.js` | Exact synthetic permutation example |
-| `assets/replay-inspector.js` | Recorded full-replay assignment selector |
-| `evidence/paper-v2/` | Latest compact inputs, hashes, claim map and verification |
-| `evidence/inputs/`, `evidence/derived/` | Original audit inputs and reproduced summaries |
-| `tools/` | Build, verification, local preview and release scripts |
+| `article.md` | Article text |
+| `evidence.md` | Methods and data notes |
+| `site.json` | Publication metadata and links |
+| `assets/style.css`, `assets/interactives.css` | Page layout and interactive styles |
+| `assets/diagrams/` | Figures and editable diagram sources |
+| `assets/paper/` | Manuscript and paper figures |
+| `evidence/` | Saved inputs, derived results and scientific evidence package |
+| `companion/` | CPU tool for analyzing grouped rewards |
+| `tools/` | Build scripts and checks |
 
-## Verify
+Edit the Markdown sources and rebuild the HTML. Figure generators are in `tools/build_figures.py` and `tools/build_revision_figures.py`; use them to keep the exported figures consistent.
+
+## Check changes
 
 ```sh
 python -B tools/verify_evidence.py
@@ -71,27 +53,16 @@ python -B tools/verify_revision.py
 python -B tools/check_site.py
 node tools/qa.cjs
 node tools/qa_interactions.cjs
-python tools/package_site.py
 ```
 
-The first command reruns the original saved-record CPU audit, including bootstrap comparisons. It retains that snapshot's historical claim map. `verify_revision.py` checks the current full-replay arithmetic directly against its saved Gram matrix, every permutation draw, conditional energy medians and the actual assignment JavaScript. It writes the current claim map and verification report separately.
+These checks recompute saved-record analyses, validate the mathematics and local links, and exercise the interactive figures. Browser checks cover mobile and desktop layouts, keyboard controls, reduced motion, printing and reading without JavaScript. They use installed Chrome on Windows; elsewhere, install Playwright Chromium or set `CHROME_PATH`. Reports are written to `.preview/`.
 
-Browser QA covers 360, 390, 768 and 1440 pixels; keyboard operation; all recorded selectors; no JavaScript; reduced motion; local files; subpath hosting; and print. It uses installed Chrome on Windows. Elsewhere, install Playwright Chromium or set `CHROME_PATH`. `NODE_PATH_EXE` can supply Node for the math build. Screenshots and reports go to `.preview/`, outside the release.
+Rebuilding the site does not rerun model training or GPU backpropagation. See [Methods and data](https://pritishsaha92.github.io/predictive-is-not-actionable/evidence.html) for sample definitions, reconstructed-prompt limitations and the original head-optimization issue. The research repository provides the [reproduction instructions](https://github.com/PritishSaha92/grpo-reward-shaping/blob/main/docs/REPRODUCING.md).
 
-## Scientific scope
+## Citation and acknowledgments
 
-The full replay was completed on all 185 mixed groups in one saved test sample. Rebuilding this site checks saved outputs; it does not run a GPU replay, reproduce the original latent extraction, or replicate training. Prompt tokens were reconstructed, generation-time model provenance is incomplete, and the historical head-gradient lifecycle was defective. These limitations remain visible in the article and evidence page.
+`citation.bib` contains the blog citation. For the research results, cite the accompanying paper using the entry in the [research repository](https://github.com/PritishSaha92/grpo-reward-shaping#citation).
 
-The learned squared residual norm is 1.0824 times its exact permutation expectation, inside the sampled learned-shuffle range. Length's ratio is 2.3213, with no sampled length-shuffle distribution. Neither ratio establishes statistical significance or better learning. Corrected matched training remains future work.
+This work began in my bachelor's thesis at IIT Kharagpur. I thank Prof. Pawan Goyal for supervising the thesis and for his guidance.
 
-## Attribution
-
-The work began in Pritish Saha's bachelor's thesis under Prof. Pawan Goyal at IIT Kharagpur. `citation.bib` cites the blog; the manuscript and its bibliography are separately available. Original code is MIT licensed. Text and original figures are copyright 2026 Pritish Saha; the code license does not relicense other research artifacts. See `LICENSE` and `THIRD_PARTY_NOTICES.md`.
-
-## Reading-page refinement (version 2.3)
-
-Paper and Code are the opening links. References sit below the article; citation text expands on request. Methods and data are available through contextual links and the footer. The old sources and companion URLs forward to the reference list and methods guide respectively. Figure exports, numerical inputs and editable sources remain in the repository without download lists on the reading page.
-
-Playback is reader-initiated, pauses offscreen or in a hidden tab, and respects reduced-motion preferences. The assignment comparison keeps both arrangements visible; the replay plots highlight recorded assignments without sampling new values.
-
-The hosting path is https://pritishsaha92.github.io/predictive-is-not-actionable/. Revision metadata is configured; deployment remains a manual push. Software and font license notices are retained.
+Original site, build and companion code is [MIT licensed](LICENSE). Article text and original figures are copyright 2026 Pritish Saha. See [third-party notices](THIRD_PARTY_NOTICES.md) for bundled fonts, libraries and research artifacts.

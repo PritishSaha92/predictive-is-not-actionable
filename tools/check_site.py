@@ -46,7 +46,10 @@ def check(root=ROOT):
             assert soup.select_one('#references')
             assert not soup.select('a[href="sources.html"], a[href="citation.bib"], a[href="article.md"]')
             assert 'Visual and editorial references' not in content and 'Reusable figures' not in content
-            assert soup.select_one('#cite details summary')
+            assert soup.select_one('#cite .citation-card #citation-text')
+            assert soup.select_one('#copy-citation')
+            assert len(soup.select('.opening > p')) == 3
+            assert not soup.select('.research-overview, .hero .eyebrow, .hero h1 br')
             assert [f.get_text().split(' ')[1] for f in soup.select('figure > .figure-label')]==[str(i) for i in range(1,8)]
             assert len(soup.select('.katex'))>12 and not soup.select('.katex-error')
             assert len(soup.select('aside.margin-note'))==3

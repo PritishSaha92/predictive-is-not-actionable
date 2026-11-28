@@ -1,18 +1,14 @@
-<div class="research-overview" role="region" aria-label="Three research questions">
-<p class="overview-intro">Three questions guide this investigation. Each needs different evidence.</p>
-<dl>
-<div><dt>Does the score distinguish correct answers?</dt><dd>It separated outcomes in a diagnostic that used known correct solutions as references.</dd></div>
-<div><dt>What changes after normalization?</dt><dd>The algebra identifies surviving variation; the audit measures its effect on advantages and gradients.</dd></div>
-<div><dt>Does that assignment improve learning?</dt><dd>This remains open. The replay measures gradients; testing learning requires further training and evaluation.</dd></div>
-</dl>
-<p class="overview-links"><a href="assets/paper/grpo-reward-shaping.pdf">Paper</a> &middot; <a href="https://github.com/PritishSaha92/grpo-reward-shaping">Code</a></p>
+<div class="opening" markdown="1">
+
+In my bachelor's thesis, I tried to give a mathematical reasoning model more feedback than “right” or “wrong.” I trained a score to measure how close a generated solution was to correct solutions in a learned latent space, then used that distance to penalize incorrect answers.
+
+Using known correct solutions as references, the score could distinguish outcomes: its pooled AUROC was 0.711, and comparing solutions to the same prompt gave 0.618. Yet adding it to GRPO training did not produce a detectable improvement in the single-seed comparison.
+
+The useful question became what the score changed after GRPO normalized the rewards. I could measure that change in the advantages and model gradients. Whether the new assignment of credit improves learning is still open. This post follows the signal through those steps, using four solutions to one problem as a worked example.
+
 </div>
 
-## A score that worked, a result that didn't improve {#result}
-
-In my bachelor's thesis, I tried to give a mathematical reasoning model more feedback than “right” or “wrong.” The idea was to measure how close a generated solution was to correct solutions in a learned latent space, then subtract that distance from its reward.
-
-The score could distinguish outcomes. In a later diagnostic, its pooled AUROC was 0.711; comparing solutions to the same prompt gave 0.618. Yet adding it to GRPO training did not produce a detectable improvement in the single-seed comparison.
+## The training result {#result}
 
 | Training method | Mean completion accuracy |
 |---|---:|
@@ -240,4 +236,4 @@ This applies as a design question to format rewards, length penalties, and judge
 
 The next learning experiment would compare binary rewards, corrected learned shaping, shuffled learned shaping and fixed squared-Euclidean shaping with the same references and eligibility rule. Matched training seeds and independent task evaluation would test which assignment helps. Checkpoint and group-size studies would test how the opportunity changes during learning. Those experiments remain future work.
 
-Predictive scores can be actionable. Prediction alone simply does not tell us that they are. Before another training run, I would want to know what distinction survives normalization—and why the particular completion receiving that credit deserves it.
+Before another training run, I would want to know which distinctions the reward preserves after normalization and which completions receive the resulting credit. The calculations here make those questions inspectable. Testing whether that credit teaches better reasoning is the next experiment.

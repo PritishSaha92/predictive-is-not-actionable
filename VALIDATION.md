@@ -1,13 +1,8 @@
-# Version 2.5 validation
+# Validation
 
-The November 28 final polish synchronizes the revised paper, explains the
-research repository's portable CPU comparisons on the methods page, and aligns
-the blog citation with its displayed title and subtitle. The paper and blog
-retain their separate titles. Scientific values and interactive calculations
-are unchanged. The repository documents exact input hashes, numerical output
-tolerances and checkpoint access separately.
+Presentation checked 29 November 2026. The opening now leads with the experiment, followed by the contents list. The title is more compact, and the closing section groups acknowledgments, an open copyable citation, and references. Short notes remain beside their passages on wide screens and below them on smaller screens.
 
-Updated 28 November 2026. This revision incorporates the final paper and the completed 185-group model-gradient replay. It does not rerun GPU computation or training.
+Browser and local-link checks were rerun for this revision. The paper, numerical evidence, figure assets and interactive calculations are unchanged; the scientific checks below describe the previously verified evidence.
 
 ## Scientific checks
 
@@ -37,7 +32,7 @@ Current outputs: `evidence/paper-v2/verification.json` and `claims.json`. The or
 - No-JavaScript, reduced-motion, print, local-file and repository-subpath reading checked.
 - Original and added conceptual/empirical figures were visually inspected in desktop and mobile screenshots. Scientific plots remain quantitative rather than hand-drawn.
 - The self-contained Overleaf figure ZIP compiled with pdfLaTeX to eight pages, without missing files or overfull-box warnings. All pages were rendered and inspected.
-- Relative links, legacy redirects, bibliography and math assets passed the local link checker. The article has no figure-download catalogue, raw-data links or BibTeX download link; its copyable citation is collapsed by default.
+- Relative links, legacy redirects, bibliography and math assets passed the local link checker. The article has no figure-download catalogue, raw-data links or BibTeX download link; its BibTeX citation is visible with a copy button.
 
 Browser reports and screenshots live in `.preview/`; they are not needed by the deployed site. Original paper figures and the adapted blog figures are both available.
 
@@ -52,23 +47,3 @@ The existing public blog and research repository returned HTTP 200 without authe
 The original task comparison has one training seed and a confounded nearest-expert comparator. The later sample is a fresh generation pass rather than the original evaluation; answer-level diversity differs and the cause is unresolved. The head-gradient lifecycle defect remains disclosed.
 
 The full replay uses reconstructed prompts, fixed completion-mean LoRA score gradients and untempered logits on temperature-0.6 samples. It is not an unbiased on-policy estimate or a reconstruction of historical optimizer updates. No length-permutation distribution or corrected multi-seed learning study is claimed. Geometry and gradient differences do not establish useful credit assignment.
-
-## Version 2.1 presentation checks
-
-Repeated figure download rows and the opening CPU-tool link were removed from the reading flow. All files remain available in one collapsed resources section. Public GitHub links replace anonymous links in reader-facing pages. Guided normalization playback and selectable recorded-gradient plots supplement the existing interactions. The paper and numerical evidence are unchanged.
-
-The version 2.1 focused browser checks passed playback start/pause/resume/completion, interruption by manual controls, offscreen pause and reduced-motion rendering. Every selected point for the 32 recorded draws matches coordinates independently calculated from the saved numbers. Both public URLs were checked without authentication.
-
-## Version 2.4 manuscript synchronization
-
-The paper download is the current sixteen-page manuscript, including the assignment-swap diagram. Its SHA256 is recorded in `assets/paper/manifest.json` and checked by `tools/verify_revision.py`. All nine original paper figure exports are available in the assets; the article retains its seven explanatory figure families and existing interactive assignment example.
-
-The scientific records passed their hash and numerical checks. Browser checks passed at 360, 390, 768 and 1440 pixels, including equations, controls, all 185 selectable groups, print, no-JavaScript, local-file and repository-subpath reading. Playback, reduced motion and all 32 selected replay-point coordinates also passed. The paper copy and updated website remain local until the author pushes them.
-
-## Version 2.5 editorial polish
-
-The opening summary now presents three separate research questions, with questions and answers side-by-side on desktop and stacked on mobile. Two short takeaways follow the normalization and assignment examples. The first explicitly assumes equal penalties and ideal standardization; the second describes the within-incorrect swap. The existing figures, interactions, paper PDF and scientific records are unchanged.
-
-A transcription error in the methods note was corrected: the conditional length-energy upper quartile is 4.62%, matching the saved summary and manuscript, rather than 4.04%. The numerical check now recomputes both quartiles as well as medians for each cohort.
-
-Desktop/mobile browser checks passed at 360, 390, 768 and 1440 pixels, with direct visual inspection of the new overview. Checks also covered all existing controls, no-JavaScript and print reading, local-file and subpath hosting, playback, reduced motion and all 32 selected replay-point coordinates. The release remains prepared for a manual push.

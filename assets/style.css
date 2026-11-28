@@ -12,15 +12,30 @@
 
 .article img{max-width:100%;height:auto}.article pre{max-width:100%;overflow-x:auto}.article :not(pre)>code{overflow-wrap:anywhere}
 
-/* The opening questions are separate tests, not stages in a causal pipeline. */
-.research-overview{margin:0 0 40px;padding:20px 0 4px;border-block:1px solid var(--line)}
-.research-overview .overview-intro{font:16px/1.65 var(--serif);margin:0 0 16px}
-.research-overview dl{margin:0}
-.research-overview dl>div{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.35fr);gap:26px;padding:15px 0;border-top:1px solid var(--line)}
-.research-overview dt{font:600 15px/1.6 var(--sans);color:var(--green)}
-.research-overview dd{margin:0;font:15px/1.7 var(--sans);color:var(--muted)}
-.research-overview .overview-links{font:13px/1.6 var(--sans);margin:12px 0 16px}
+/* The opening leads with the experiment; navigation follows the introduction. */
+body:not(.auxiliary) .hero{padding-top:44px;margin-bottom:34px}
+body:not(.auxiliary) .hero h1{font-size:48px;line-height:1.18;letter-spacing:-.035em;max-width:var(--text)}
+body:not(.auxiliary) .subtitle{font-size:21px;line-height:1.6;margin:16px 0 22px}
+.byline{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;max-width:var(--text);padding-top:18px;border-top:1px solid var(--line);margin:0}
+.opening p:last-child{margin-bottom:0}
+.article>.contents{margin:30px 0 0;max-width:var(--text)}
+.article>.contents details{margin:0;padding:12px 0}
+.article>.contents details summary{font-size:14px}
+.article>.contents+h2{margin-top:36px;padding-top:0;border-top:0}
 .article figure:has(+.visual-takeaway){margin-bottom:16px}
 .article .visual-takeaway{font:500 17px/1.7 var(--sans);color:var(--green);margin:0 0 32px}
-@media(max-width:600px){.research-overview dl>div{grid-template-columns:1fr;gap:6px;padding:15px 0}.research-overview{padding-top:16px}.article .visual-takeaway{font-size:16px}}
-@media print{.research-overview{break-inside:avoid}.research-overview dt,.research-overview dd{font-size:10pt}.article .visual-takeaway{font-size:10pt}}
+
+/* A compact closing section, with the citation visible and ready to copy. */
+.acknowledgements{border-top:1px solid var(--line);margin-top:52px;padding-top:24px}
+.article .acknowledgements h3,.article .citation h3,.article .references h2{font:600 19px/1.5 var(--sans);letter-spacing:0;margin:0 0 14px;padding:0;border:0}
+.acknowledgements p{font-size:16px;line-height:1.8;margin:0}
+.citation{border:0;margin-top:34px;padding-top:0}
+.citation-card{border:1px solid var(--line);border-radius:5px;overflow:hidden;background:#f6f7f2}
+.citation-toolbar{display:flex;align-items:center;justify-content:space-between;padding:9px 15px;border-bottom:1px solid var(--line);font:12px/1.5 var(--sans);color:var(--muted)}
+.citation-toolbar button{font-size:12px;padding:4px 10px;min-width:52px}
+.citation pre{margin:0;border:0;padding:17px;background:transparent;font-size:12px;line-height:1.75}
+.references{margin-top:38px;padding-top:26px;border-top:1px solid var(--line);font:14px/1.8 var(--sans)}
+.references ul{padding-left:20px;margin:0}
+.references li{margin-bottom:16px}
+@media(max-width:600px){body:not(.auxiliary) .hero{padding-top:30px;margin-bottom:26px}body:not(.auxiliary) .hero h1{font-size:38px;line-height:1.16}body:not(.auxiliary) .subtitle{font-size:18px;margin:14px 0 20px}.byline{display:block;font-size:12px}.byline span{display:block}.byline span+span{margin-top:5px}.article .visual-takeaway{font-size:16px}.citation pre{padding:14px;font-size:11px}.acknowledgements{margin-top:38px}.references{font-size:13px}}
+@media print{body:not(.auxiliary) .hero{padding-top:0}body:not(.auxiliary) .hero h1{font-size:32pt}body:not(.auxiliary) .subtitle{font-size:16pt}.article .visual-takeaway{font-size:10pt}.citation-card{background:white}.references{font-size:9pt}.acknowledgements p{font-size:10pt}}

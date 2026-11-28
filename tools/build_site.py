@@ -55,7 +55,11 @@ def notes(body):
 def template(body,title,aux=False):
     headings=BeautifulSoup(body,'html.parser').select('h2[id]')
     toc=''.join(f'<li><a href="#{h["id"]}">{h.get_text()}</a></li>' for h in headings)
-    hero=f'<h1>{html.escape(title)}</h1>' if aux else '<h1>Predictive Is<br><em>Not Actionable</em></h1>'
+    hero=f'<h1>{html.escape(title)}</h1>'
+    contents=f'<nav class="contents" aria-label="Article sections"><details><summary>Contents</summary><ol>{toc}</ol></details></nav>'
+    if not aux:
+        body=body.replace('<h2 id="result">',contents+'<h2 id="result">',1)
+        contents=''
     canonical=('<link rel="canonical" href="'+html.escape(CFG['canonical_url'])+'"><meta property="og:url" content="'+html.escape(CFG['canonical_url'])+'">') if (CFG.get('publication_date') or CFG.get('public_url_verified')) and not aux else ''
     stamp=CFG.get('updated_date') or CFG.get('publication_date') or CFG['prepared_date']
     date_label=('Updated ' if CFG.get('updated_date') else 'Published ' if CFG.get('publication_date') else 'Prepared ')+date.fromisoformat(stamp).strftime('%d %B %Y').lstrip('0')
@@ -64,7 +68,7 @@ def template(body,title,aux=False):
         payload=json.loads((ROOT/'evidence/derived/groups.json').read_text())
         data='<script type="application/json" id="group-data">'+json.dumps(payload,allow_nan=False,separators=(',',':')).replace('<','\\u003c')+'</script>'
     if not aux: data+=revision.data(ROOT)
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{html.escape(CFG['description'])}"><meta name="theme-color" content="#fffff8"><title>{html.escape(title)} · Pritish Saha</title>{canonical}<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/interactives.css"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/normalization.js" defer></script><script src="assets/group-inspector.js" defer></script><script src="assets/reader.js" defer></script><script src="assets/assignment.js" defer></script><script src="assets/replay-inspector.js" defer></script><script src="assets/walkthrough.js" defer></script></head><body class="{'auxiliary' if aux else ''}" id="top"><a class="skip" href="#article">Skip to article</a><header class="masthead"><a class="brand" href="{CFG['home']}">Pritish Saha</a><nav aria-label="Site navigation"><a href="{'index.html' if aux else 'assets/paper/grpo-reward-shaping.pdf'}">{'Article' if aux else 'Paper'}</a><a href="https://github.com/PritishSaha92/grpo-reward-shaping">Code</a></nav></header><main><div class="hero"><div class="eyebrow">Research notebook · RL for mathematical reasoning</div>{hero}<p class="subtitle">{html.escape(CFG['subtitle']) if not aux else 'Samples, calculations and experimental details.'}</p><p class="byline">Pritish Saha · {date_label}</p></div><nav class="contents" aria-label="Article sections"><details><summary>In this note</summary><ol>{toc}</ol></details></nav><div class="layout"><article class="article" id="article">{body}</article></div></main><footer><span>Pritish Saha · Research notebook</span><span><a href="evidence.html">Methods and data</a> · <a href="https://github.com/PritishSaha92/grpo-reward-shaping">Code</a> · <a href="#top">Back to top</a></span></footer>{data}</body></html>'''
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{html.escape(CFG['description'])}"><meta name="theme-color" content="#fffff8"><title>{html.escape(title)} · Pritish Saha</title>{canonical}<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/interactives.css"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/normalization.js" defer></script><script src="assets/group-inspector.js" defer></script><script src="assets/reader.js" defer></script><script src="assets/assignment.js" defer></script><script src="assets/replay-inspector.js" defer></script><script src="assets/walkthrough.js" defer></script></head><body class="{'auxiliary' if aux else ''}" id="top"><a class="skip" href="#article">Skip to article</a><header class="masthead"><a class="brand" href="{CFG['home']}">Pritish Saha</a><nav aria-label="Site navigation"><a href="{'index.html' if aux else 'assets/paper/grpo-reward-shaping.pdf'}">{'Article' if aux else 'Paper'}</a><a href="https://github.com/PritishSaha92/grpo-reward-shaping">Code</a></nav></header><main><div class="hero">{hero}<p class="subtitle">{html.escape(CFG['subtitle']) if not aux else 'Samples, calculations and experimental details.'}</p><p class="byline"><span>Pritish Saha · IIT Kharagpur</span><span>{date_label}</span></p></div>{contents}<div class="layout"><article class="article" id="article">{body}</article></div></main><footer><span>Pritish Saha</span><span><a href="evidence.html">Methods and data</a> · <a href="https://github.com/PritishSaha92/grpo-reward-shaping">Code</a> · <a href="#top">Back to top</a></span></footer>{data}</body></html>'''
 def acknowledgements():
     return '<div class="acknowledgements"><h3>Acknowledgements</h3><p>This work began in my bachelor&#39;s thesis at IIT Kharagpur. I thank Prof. Pawan Goyal for supervising the thesis and for his guidance.</p></div>'
 
@@ -79,7 +83,7 @@ def citation():
     citation_title=CFG['title']+': '+CFG['subtitle'].rstrip('.')
     bib='@misc{saha'+year+'predictive,\n  author = {Saha, Pritish},\n  title = {'+citation_title.replace('GRPO','{GRPO}')+'},\n  year = {'+year+'},\n  howpublished = {Technical research note},\n'+('  url = {'+CFG['canonical_url']+'},\n' if pubdate else '')+'  note = {Version '+CFG['version']+('}' if pubdate else '; prepared November 2026}')+'\n}\n'
     (ROOT/'citation.bib').write_text(bib,encoding='utf-8')
-    return '<div class="citation" id="cite"><h3>Cite this post</h3><p class="small">Pritish Saha. <em>'+html.escape(citation_title)+'.</em> '+year+'.</p><details><summary>BibTeX</summary><pre id="citation-text">'+html.escape(bib)+'</pre><button id="copy-citation">Copy BibTeX</button></details></div>'
+    return '<section class="citation" id="cite" aria-labelledby="citation-heading"><h3 id="citation-heading">Citation</h3><p class="small">Pritish Saha. <em>'+html.escape(citation_title)+'.</em> '+year+'.</p><div class="citation-card"><div class="citation-toolbar"><span>BibTeX</span><button id="copy-citation" aria-label="Copy BibTeX citation">Copy</button></div><pre id="citation-text">'+html.escape(bib)+'</pre></div></section>'
 
 def main():
     source=(ROOT/'article.md').read_text(encoding='utf-8')
@@ -98,7 +102,7 @@ def main():
         marker='<!-- FIGURE:'+name+' -->'
         assert marker in source,marker
         source=source.replace(marker,f)
-    body=notes(md(source))+acknowledgements()+references()+citation()
+    body=notes(md(source))+acknowledgements()+citation()+references()
     (ROOT/'index.html').write_text(template(body,CFG['title']),encoding='utf-8')
     text=(ROOT/'evidence.md').read_text(encoding='utf-8');text=re.sub(r'^# [^\n]+\n','',text,count=1)
     (ROOT/'evidence.html').write_text(template(notes(md(text)),'Methods and data',True),encoding='utf-8')
