@@ -39,6 +39,31 @@ def main():
     for row in csv.DictReader((E/'geometry.csv').open()):
         c,rho,D,eng,within,weight=[float(row[x]) for x in ['c','rho','D','E','E_within','E_weight']]
         close(D**2,1+rho*rho-2*rho*c);close(eng,within+weight)
+    audit=load('audit.json')
+    samples=json.loads((ROOT/'evidence/derived/groups.json').read_text())['groups']
+    crossings={(x['group_id'],s['sample_idx']) for x in samples for s in x['samples']
+               if not s['R'] and s['A']<0<s['A_shaped']}
+    assert len(crossings)==32 and crossings=={(x['group_id'],x['sample_idx']) for x in audit['signs']['records']}
+    assert sum(x['correct_count']==1 for x in audit['signs']['records'])==27
+    ids=[names.index(f'shuffle_{i:02d}') for i in range(32)]
+    den=gram[names.index('learned'),names.index('learned')]
+    dist=[math.sqrt((gram[i,i]+gram[j,j]-2*gram[i,j])/den) for i,j in itertools.combinations(ids,2)]
+    assert len(dist)==496
+    close(np.median(dist),audit['replay']['shuffle_shuffle']['median'])
+    close(math.sqrt(2*r['exact_expected_squared_residual_norm']['learned']/den),audit['replay']['shuffle_shuffle']['exact_rms'])
+    training=load('learning.json')
+    article=(ROOT/'article.md').read_text(encoding='utf-8')
+    evidence=(ROOT/'evidence.md').read_text(encoding='utf-8')
+    for setting in [training,*training['sensitivity'].values()]:
+        for model in ('bits','categorical'):
+            data=setting[model]
+            for arm,values in data['endpoints'].items():
+                assert len(values)==256 and all(0<=x<=1 for x in values)
+                close(np.mean(values),data['curves'][arm]['50'])
+                if setting is training:assert f'{100*np.mean(values):.2f}%' in article
+            delta=np.array(data['endpoints']['ordered'])-data['endpoints']['shuffled']
+            close(np.mean(delta),data['ordered_minus_shuffled'])
+            assert f'{abs(100*np.mean(delta)):.2f}' in evidence
     # Exhaustive finite permutation reference and exact toy UI arithmetic.
     W=np.array([2.,-1.,-1.]);h=np.array([[2.,1.],[-1.,0.],[-1.,3.]])
     samples=np.array([np.array(x)@h for x in itertools.permutations(W)])
@@ -50,9 +75,11 @@ def main():
         B=np.array(v['B']);A=np.array(v['A']);W=B-A*(A@B)/(A@A)
         close(v['W'],W);close(v['residual'],W@np.array(v['h'])/4);close(v['cosine'],A@B/(np.linalg.norm(A)*np.linalg.norm(B)))
     close(vals[0]['residual'],-np.array(vals[1]['residual']));close(vals[0]['energy'],2/11)
-    report={'status':'PASS','scope':'CPU verification of saved full-replay arithmetic and blog illustrations; no GPU rerun','groups':185,'completion_records':1480,'draws_checked':32,'conditional_groups':132,'checks':['SHA256 inputs','Gram-derived gradient metrics','all draw metrics and difference identity','own-rule exact references','conditional energy medians','pooled geometry identities','exhaustive permutation identity','actual JavaScript assignment fixture']}
+    report={'status':'PASS','scope':'Saved full replay, sign records, four-bit endpoints and blog illustrations. No GPU rerun.','groups':185,'completion_records':1480,'draws_checked':32,'conditional_groups':132,'checks':['SHA256 inputs','Gram-derived gradient metrics','all draw metrics and difference identity','own-rule exact references','conditional energy medians','pooled geometry identities','exhaustive permutation identity','actual JavaScript assignment fixture','32 sign changes','496 shuffle distances','four-bit endpoints in all four settings']}
     (E/'verification.json').write_text(json.dumps(report,indent=2)+'\n')
-    claims={'version':'2.0','claims':[
+    claims={'version':'2.6','claims':[
+      {'claim':'32 positive failure advantages, 27 outside the within-prompt AUROC sample. Median between shuffles 23.88%.','source':'audit.json'},
+      {'claim':'Four-bit success after 50 updates. Separate primary and sensitivity settings.','source':'learning.json','protocol':'PROTOCOL.md'},
       {'claim':'Learned residual norm 17.48%; full-gradient cosine 0.9844 and change 17.59%','source':'replay_summary.json','keys':['exact_reference.learned','primary.learned'],'cohort':'185 mixed test groups; 1480 completions; reconstructed prompts'},
       {'claim':'32 shuffled assignments: median full-gradient difference 24.83%','source':'permutation_draws.csv','definition':'Difference / learned full-gradient norm; within-incorrect permutations'},
       {'claim':'Squared norm / exact expectation: learned 1.0824, length 2.3213','source':'replay_summary.json','keys':['exact_reference'],'limit':'Separate own-rule expectations. No sampled length shuffles or significance claim.'},
@@ -61,5 +88,5 @@ def main():
       {'claim':'Earlier results, AUROC, training summaries','source':'../claim_map.json','limit':'Original cohort definitions retained; earlier replay superseded by full sample'},
       {'claim':'Normalization, permutation and coefficient-floor identities','source':'../../assets/paper/grpo-reward-shaping.pdf','definition':'Propositions and corollaries; standard projection/permutation mathematics'}]}
     (E/'claims.json').write_text(json.dumps(claims,indent=2)+'\n')
-    print('PASS: v2 hashes, all 32 draws, full-replay Gram arithmetic, conditional cohorts, exact permutation and JS assignment.')
+    print('PASS: evidence hashes, full replay, sign changes, 496 pairs, four-bit endpoints and JS assignment.')
 if __name__=='__main__':main()

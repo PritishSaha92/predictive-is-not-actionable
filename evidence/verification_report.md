@@ -1,6 +1,6 @@
 # Evidence verification
 
-Verified 26 November 2026. Command: `python -B tools/verify_evidence.py`.
+Historical records checked by this command. The complete 185-group replay and four-bit experiment are documented separately in [Methods and data](../evidence.html). Command: `python -B tools/verify_evidence.py`.
 
 ## Passed CPU checks
 
@@ -16,10 +16,10 @@ Verified 26 November 2026. Command: `python -B tools/verify_evidence.py`.
 
 ## Reproducibility boundary
 
-These are CPU recomputations from saved or field-projected records. No model, VAE, distance extraction, or training was rerun. The gradient replay is an imported historical result; its extraction-record hash and 32 selected group IDs match, but its model gradient was not replayed. The original on-policy label is qualified in [the scope correction](replay_scope_note.md): the sampling summary records temperature 0.6, while the estimator differentiates untempered logits. The recorded null checkpoint/VAE hashes and unpinned model revision are preserved, not filled in. The locked evaluation has no raw completions/token IDs, so the decode analysis concerns correctness counts and parsed answers only. The intermediate greedy curve is excluded. No new claim of cross-seed replication is made.
+These are CPU recomputations from saved or field-projected records. No model, VAE, distance extraction, or training was rerun. This file covers the historical pilot. The pilot gradient replay is an imported result; its extraction-record hash and 32 selected group IDs match, but its model gradient was not replayed. The original on-policy label is qualified in [the scope correction](replay_scope_note.md): the sampling summary records temperature 0.6, while the estimator differentiates untempered logits. The recorded null checkpoint/VAE hashes and unpinned model revision are preserved, not filled in. The locked evaluation has no raw completions/token IDs, so the decode analysis concerns correctness counts and parsed answers only. The intermediate greedy curve is excluded. No new claim of cross-seed replication is made.
 
 ## Files
 
 See [input hashes](input_hashes.json), [claim map](claim_map.json), [geometry](derived/coverage_advantage.json), [paired results](derived/paired_results.json), [training](derived/training_coverage.json), [decoder comparison](derived/decode_discrepancy.json), [groups](derived/groups.json), and [recorded replay](recorded/gradient_replay.json).
 
-Dependencies used: Python 3.12.7, NumPy 1.26.4.
+Dependencies used: Python 3.12.14, NumPy 1.26.4.

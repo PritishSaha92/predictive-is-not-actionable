@@ -1,8 +1,6 @@
 # Validation
 
-Presentation checked 29 November 2026. The opening now leads with the experiment, followed by the contents list. The title is more compact, and the closing section groups acknowledgments, an open copyable citation, and references. Short notes remain beside their passages on wide screens and below them on smaller screens.
-
-Browser and local-link checks were rerun for this revision. The paper, numerical evidence, figure assets and interactive calculations are unchanged; the scientific checks below describe the previously verified evidence.
+The 24 December 2026 revision adds a sign-change example, a shortcut to the 16 affected prompt groups and a separate four-bit learning experiment. The dated manuscript and evidence archive accompany this version.
 
 ## Scientific checks
 
@@ -13,6 +11,7 @@ Browser and local-link checks were rerun for this revision. The paper, numerical
 - All 32 shuffled assignments were checked against that matrix, including residual cosine, squared norm and the equality of full-gradient and residual-gradient difference vectors.
 - Learned and length squared-norm ratios use their respective exact expectations.
 - Both conditional energy medians were recomputed from the per-group ledger. All 185 mixed groups and the 132-group opportunity subset are accounted for.
+- The 496 shuffle pairs, 32 sign changes, primary four-bit endpoints and three exploratory comparisons are checked against the numerical records.
 - The pooled geometry identities were checked under both normalization conventions.
 - The permutation-reference identity was checked by exhaustive small-example enumeration.
 - The actual assignment JavaScript was checked against independent matrix arithmetic. The two states preserve geometry and reverse the synthetic residual gradient.
@@ -25,7 +24,7 @@ Current outputs: `evidence/paper-v2/verification.json` and `claims.json`. The or
 - Article with an inline reference list and an optional methods page. The old sources and companion URLs redirect to their new destinations.
 - Seven numbered main figures, each with desktop/mobile SVG and PDF exports. Three conceptual diagrams also have editable Excalidraw scenes.
 - Browser checks at 360, 390, 768 and 1440 pixels: no document overflow, missing images, failed requests, runtime errors or unresolved math.
-- Calculator presets, stabilizer, sliders and keyboard controls checked.
+- Calculator presets, stabilizer, sliders and keyboard controls checked. The positive-failure shortcut visits 16 groups containing 32 sign changes.
 - Every recorded mixed group can be inspected; all 185 plotted groups match their embedded numerical records.
 - Assignment swap checked with mouse and keyboard. Both assignments are visible together by default, with stacked panels on phones. Solution identities and score gradients stay fixed while the penalty labels move; invariant statistics remain fixed.
 - Replay selector checked for learned, length and all 32 stored permutations.
@@ -46,4 +45,4 @@ The existing public blog and research repository returned HTTP 200 without authe
 
 The original task comparison has one training seed and a confounded nearest-expert comparator. The later sample is a fresh generation pass rather than the original evaluation; answer-level diversity differs and the cause is unresolved. The head-gradient lifecycle defect remains disclosed.
 
-The full replay uses reconstructed prompts, fixed completion-mean LoRA score gradients and untempered logits on temperature-0.6 samples. It is not an unbiased on-policy estimate or a reconstruction of historical optimizer updates. No length-permutation distribution or corrected multi-seed learning study is claimed. Geometry and gradient differences do not establish useful credit assignment.
+The full replay uses reconstructed prompts, fixed completion-mean LoRA score gradients and untempered logits on temperature-0.6 samples. It is not an unbiased on-policy estimate or a reconstruction of historical optimizer updates. No length-permutation distribution or corrected multi-seed Qwen study is claimed. Geometry and gradient differences do not establish useful credit assignment.

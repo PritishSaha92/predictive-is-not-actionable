@@ -1,30 +1,16 @@
 <div class="opening" markdown="1">
 
-In my bachelor's thesis, I tried to give a mathematical reasoning model more feedback than “right” or “wrong.” I trained a score to measure how close a generated solution was to correct solutions in a learned latent space, then used that distance to penalize incorrect answers.
+I gave a model a penalty for getting a maths problem wrong. When I went back through the saved solutions, **32 of the 650 wrong answers I penalized still got a positive advantage**.
 
-Using known correct solutions as references, the score could distinguish outcomes: its pooled AUROC was 0.711, and comparing solutions to the same prompt gave 0.618. Yet adding it to GRPO training did not produce a detectable improvement in the single-seed comparison.
+The arithmetic is simple. Imagine four rewards of 1, 1, −0.25 and −3.75. Their mean is −0.5. The third answer is wrong, but its reward is above average. Once GRPO subtracts the mean, that answer gets a positive weight in the update. Whether its probability actually rises depends on the other answers too.
 
-The useful question became what the score changed after GRPO normalized the rewards. I could measure that change in the advantages and model gradients. Whether the new assignment of credit improves learning is still open. This post follows the signal through those steps, using four solutions to one problem as a worked example.
+What I wanted to know was whether I’d given that extra credit to the right mistakes. I could trace the weights through a maths model’s gradient. To see how the choice plays out over many updates, I also trained two small policies on a puzzle with just 16 possible answers.
 
 </div>
 
-## The training result {#result}
+## How I scored a wrong answer {#reward}
 
-| Training method | Mean completion accuracy |
-|---|---:|
-| Binary-reward GRPO | 74.88% |
-| Learned-distance shaping | 73.85% |
-| Nearest-expert MSE (different training route; Oracle-augmented references) | 79.58% |
-
-<p class="table-note">500 MATH-500 prompts, eight completions each; one training seed per method. Learned shaping minus GRPO: −1.03 percentage points, with a paired-prompt-bootstrap 95% interval of [−4.35, +2.30]. This interval describes evaluation-prompt uncertainty, not variation across training seeds. The nearest-expert method also changes the reference pool and training route. <a href="evidence.html#performance">Comparison details</a>.</p>
-
-The original evaluation and reporting rule were fixed before seeing the result. The mechanism analysis came afterward, as I followed the score from rewards to advantages and then to gradients.
-
-The first diagnostic also used correctness labels to select reference solutions. That is what “oracle-conditioned” means here: it was not a label-free scorer ready to choose an answer at inference time. The more useful question was what the score added once binary correctness was already available.
-
-## Where the reward entered {#reward}
-
-I trained Qwen2.5-Math-7B with LoRA and GRPO. For each training prompt, the model sampled 16 solutions. An answer verifier supplied binary correctness. A frozen variational autoencoder encoded aggregated hidden states from each reasoning span; a learned projection and Mahalanobis metric supplied distances.
+For my bachelor’s thesis, I trained Qwen2.5-Math-7B with LoRA and group-relative policy optimization (GRPO). For each training prompt, the model sampled 16 solutions. An answer verifier supplied binary correctness. A frozen variational autoencoder encoded aggregated hidden states from each reasoning span; a learned projection and Mahalanobis metric supplied distances.
 
 Correct solutions in the group became references. Each incorrect solution received a penalty based on its distance to the nearest correct reference. On a **mixed group**, containing both outcomes, the rule was
 
@@ -37,9 +23,9 @@ The experiment used \(\beta=0.1\). Correct solutions kept reward 1. Groups with 
 
 <!-- FIGURE:shaping-path -->
 
-This was a continuous, outcome-conditioned **rollout reward**, with no supervision of individual reasoning steps. Its reference requirement immediately limits its reach: it cannot supply missing task-reward credit when every attempt is wrong.
+The score was trained to pull correct solutions together and push incorrect ones away. I then asked it to do something harder. Given two wrong solutions, which one should the model be more likely to produce next time? The training objective never supplied a target for that choice.
 
-Of the 2,000 recorded training groups, 1,570 were mixed. Reconstructing the rule makes 35.18% of the 32,000 rollouts eligible for a direct penalty. That is different from the fraction whose advantages can change: group normalization can also change a correct solution's advantage without changing its raw reward.
+Even making the choice requires a correct reference and at least two failures. Of 2,000 logged training groups, 1,570 contained both right and wrong answers. Removing the 209 groups with just one failure leaves **1,361 groups (68.05%)** where the penalty could distinguish failures. The logs tell me how often the opportunity arose, but they don’t preserve the individual advantages.
 
 <aside class="sidenote">Training used 16 solutions per prompt. The later audit used eight solutions on each of 500 test prompts. Mean completion accuracy averages the fraction correct; pass@8 counts prompts with at least one correct answer.</aside>
 
@@ -53,11 +39,11 @@ A_i=\frac{R_i-\bar R}{\operatorname{sd}_{\rm pop}(R)+\epsilon}.
 
 Start with four solutions, \(R=[1,1,0,0]\), and temporarily set \(\epsilon=0\). Their advantages are \([1,1,-1,-1]\). Penalize the two failures equally, producing rewards \([1,1,-2,-2]\). Both the mean and standard deviation change. The normalized advantages are still \([1,1,-1,-1]\).
 
-Now make the penalties unequal: \([1,1,-1,-3]\). The advantages become \([3,3,-1,-5]/\sqrt{11}\). One failure receives less negative credit than the other.
+Now make the penalties unequal: \([1,1,-1,-3]\). The advantages become \([3,3,-1,-5]/\sqrt{11}\). One failure receives less negative credit than the other. To reproduce the opening example, choose **Above the mean** below. As you increase the spread, the last answer’s penalty rises and the third answer’s penalty falls. Watch the third advantage cross zero.
 
 <!-- FIGURE:normalization -->
 
-<p class="visual-takeaway">With equal penalties and ideal standardization, the reward gap grows while normalized credit stays the same.</p>
+<p class="visual-takeaway">Equal penalties cancel under ideal standardization. Unequal penalties can leave a wrong answer above the mean.</p>
 
 That small example extends to any additive shaping vector \(g\). Write \(p=\bar R\), and let \(\mu_r(g)\) be its mean among completions with outcome \(r\). Then
 
@@ -67,7 +53,7 @@ r'-\bar r'=s(R-p)+w,
 \qquad w_i=g_i-\mu_{R_i}(g).
 \]
 
-The residual \(w\) sums to zero within each outcome class, so it is orthogonal to centered correctness. **Class means set the outcome-aligned component; variation within a class supplies the orthogonal component.** This is the ordinary between/within-class variance decomposition applied to the reward transformation.
+The residual \(w\) sums to zero separately for correct and incorrect answers. Class means set the component along correctness. Variation within each class supplies the perpendicular component.
 
 For incorrect-only penalties \(q=\beta d\), the angle has a particularly readable form:
 
@@ -87,7 +73,7 @@ Increasing penalty strength has a limit. With fixed nonnegative distances of pos
 \qquad \mathrm{CV}_0(d)=\frac{\sigma_0(d)}{\mu_0(d)}.
 \]
 
-No choice of coefficient can rotate the advantage beyond this floor. Increasing \(\beta\) moves toward it; increasing the mean penalty at fixed spread instead raises alignment. These are different interventions, as the paper's figure shows.
+In 95 of the 185 groups containing both outcomes in my later sample, even unlimited scaling would leave less than 10% of the squared advantage norm outside the correctness direction. That’s an illustrative threshold. If I wanted more rotation in those groups, I’d have to change the score itself. The figure shows why scaling the penalties and adding the same amount to each have different effects.
 
 <!-- FIGURE:interventions -->
 
@@ -106,9 +92,21 @@ Correct-only bonuses instead give \(\cos^2(B,A)=(1-p)/[(1-p)+\tau_1^2]\), where 
 
 </details>
 
-## What the saved solutions show {#audit}
+## Which answers crossed zero? {#audit}
 
-The offline audit uses a fresh generation pass from the final learned-shaping checkpoint: 500 MATH-500 test prompts and 4,000 completions. It contains 47 all-wrong, 185 mixed and 268 all-correct groups. Of the mixed groups, 53 have just one wrong answer. Thus **132 of 500 prompts (26.4%) permit a new within-incorrect direction** under this rule.
+The 32 cases in the opening come from a later generation pass on 500 MATH-500 problems, with eight solutions each. There were 47 groups with no correct answers, 268 with all answers correct, and 185 with both. Remove 53 groups with just one failure and **132 of 500 prompts (26.4%)** could distinguish failures. The training groups above had twice as many solutions and came from a different population.
+
+For an incorrect answer, subtracting the group mean gives a quick test for a positive advantage. Here \(p\) is the fraction correct and \(\mu_0(d)\) is the mean distance among failures.
+
+\[
+B_i>0 \quad\Longleftrightarrow\quad \beta[(1-p)\mu_0(d)-d_i]>p.
+\]
+
+At the recorded penalty strength, 32 failures crossed zero in 16 groups. **27 of those 32 came from groups with just one correct solution.** That one solution could serve as the reference for all seven failures. But to score the correct solution itself, I needed a second correct reference.
+
+That matters for a number I’d been using to judge the score. With known correct references, the pooled AUROC was 0.711. Comparing right and wrong answers to the same problem gave 0.618 across 1,944 pairs. The second comparison left out precisely those single-success groups. And even where I could compute it, AUROC never compared two wrong answers.
+
+### Would length give the same credit?
 
 I compared the learned penalty with two controls: its mean penalty within each group, and a token-length penalty. Length used one global coefficient chosen to match the total learned penalty, not a separate fit for each prompt.
 
@@ -122,23 +120,23 @@ High cosine does not mean identical vectors. The learned and binary advantage no
 
 <!-- FIGURE:advantage-novelty -->
 
-Learned shaping has 4.23% global orthogonal energy and a 1.35% median across mixed groups. Restricting to the 132 groups that can distinguish failures raises the median to 3.05%; length gives 1.32% on that same subset. Constant-score groups remain included in this conditional view.
+Learned shaping has 4.23% global orthogonal energy and a 1.35% median across mixed groups. Restricting to the 132 groups that can distinguish failures raises the median to 3.05%; length gives 1.32% on that same subset. I kept groups where the scores happened to tie.
 
 The similar learned and length cosines conceal different assignments. Their shaped advantages have direct cosine 0.9684, but their **within-group residuals have cosine 0.2303**. Removing the binary direction separately in each prompt makes that distinction visible. Their within-prompt rank correlation has median zero, with coarse values because there are only two to seven failures per eligible group.
 
-<aside class="sidenote">The record inspector includes all 185 mixed groups. Its initial group is nearest the median learned energy, with ties broken by group ID. It shows stored numerical fields and reconstructed advantages, not completion text.</aside>
+<aside class="sidenote">The record inspector includes all 185 mixed groups. Its initial group is nearest the median learned energy, with ties broken by group ID. Choose “Next positive failure” to cycle through the 16 groups in the opening. The table shows the recorded scores and reconstructed advantages.</aside>
 
 If we only subtract the mean, the story gains another component: prompt reweighting. Even the constant control scales different prompts differently, producing 3.24% global orthogonal energy with no within-group rotation. Learned shaping's norm grows to 1.6734 times the binary norm. Per-group angles alone miss this change in batch weighting. [Full comparison and energy split](evidence.html#pooling).
 
 ## Same geometry, different credit {#assignment}
 
-There is a stronger reason not to judge a score by these angles alone. Swap the penalties between two incorrect completions. Their class mean and spread stay fixed. So do the advantage norm, cosine with binary rewards, relative change and both pooled energy components. But the model is now encouraged toward a different completion.
+There is a stronger reason not to judge a score by these angles alone. Swap the penalties between two incorrect completions. Their class mean and spread stay fixed. So do the advantage norm, cosine with binary rewards, relative change and both pooled energy components. The two failures have traded places in the update.
 
 <!-- FIGURE:assignment -->
 
 <p class="visual-takeaway">Swapping the penalties keeps the geometry statistics fixed while changing which failure receives more credit.</p>
 
-The missing link is each completion's **score gradient**: the change in model parameters that increases its log-probability. Write it as \(h_i\). At policy ratio one, with fixed samples and token weights, the reward-surrogate gradient is linear in the advantages:
+Each completion also has a **score gradient**, the gradient of its mean token log-probability with respect to the trainable parameters. Write it as \(h_i\). At policy ratio one, with fixed samples and token weights, the reward-surrogate gradient is linear in the advantages:
 
 \[
 G(B)=\frac1N\sum_i B_i h_i.
@@ -152,15 +150,22 @@ S=\frac1N\sum_j\sum_i W_{ji}h_{ji}.
 
 Since the weights sum to zero within each outcome class, this component acts through differences among same-outcome completion gradients. Permuting the weights can change that sum while preserving every geometry statistic above.
 
-The AUROC diagnostic asks whether correct solutions outrank incorrect ones. It does not assess this preference among failures. A large residual could encode a useful distinction, a harmful one, or noise; its size cannot decide which.
+If two failures have identical score gradients, swapping their weights changes nothing in the sum. How different were the gradients in the saved sample?
 
-## Following the residual into the model {#replay}
+## How large is a shuffle? {#replay}
 
-I replayed **all 185 mixed groups**, comprising 1,480 completions, at the recovered checkpoint. Every control reused the same completion-mean LoRA score gradients. No policy update was performed. Prompt tokens had to be reconstructed because the original prompt IDs were not saved; this is a fixed-sample comparison, not a reconstruction of training updates.
+I replayed **all 185 mixed groups**, comprising 1,480 completions, at the recovered checkpoint. Every control reused the same completion-mean LoRA score gradients. No policy update was performed. I had to reconstruct the missing prompt tokens. Without an adapter hash from generation time, I also couldn’t verify an exact checkpoint match. The replay uses untempered scores on samples drawn at temperature 0.6.
 
-The learned residual's norm was **17.48% of the binary-gradient norm**. Its cosine with the binary gradient was −0.0777. Thus a residual orthogonal to correctness in advantage space need not remain orthogonal in parameter space. The full learned gradient had cosine 0.9844 with binary weighting and a relative difference of 17.59%.
+The learned residual's norm was 17.48% of the binary-gradient norm. Its cosine with the binary gradient was −0.0777. Thus a residual orthogonal to correctness in advantage space need not remain orthogonal in parameter space. The full learned gradient had cosine 0.9844 with binary weighting and a relative difference of 17.59%.
 
-I then reassigned the learned penalties within each prompt's incorrect completions in 32 draws. The advantage statistics stayed fixed. The full gradient changed by a median **24.83% of the learned-gradient norm**. This demonstrates assignment sensitivity on the saved sample; it does not rank the assignments by learning quality.
+I shuffled the penalties among failures on each problem 32 times. How big was the change? I used the same denominator for both comparisons below, the norm of the full gradient with the learned assignment.
+
+| Assignments compared | Median gradient distance |
+|---|---:|
+| Learned vs. shuffled (32 draws) | 24.83% |
+| Shuffled vs. another shuffle (496 pairs) | 23.88% |
+
+Two random assignments were almost as far apart as the learned assignment and a shuffle. The pairs reuse the same 32 draws. This gives the distance a scale, without telling us which update would help the model solve more problems.
 
 <!-- FIGURE:replay -->
 
@@ -171,7 +176,7 @@ There is an exact reference for the residual's squared norm under uniform, indep
 | Learned distance | 1.0824× |
 | Token length | 2.3213× |
 
-The learned value lies within the 32-draw range of 0.8994–1.1500×; four draws have a larger residual norm. Length's ratio uses its own penalty multiset and exact expectation. No length-shuffle distribution was sampled. Length also enters the sequence-mean gradient weighting; the reference holds those gradients fixed, but does not isolate that interaction. Neither ratio measures significance or beneficial learning.
+Four of the 32 shuffled residuals were larger than the learned one. In an earlier pilot on 32 groups, 31 of 32 were larger. I’d have come away with a very different impression from that subset alone. Length's ratio uses its own penalty multiset and exact expectation. No length-shuffle distribution was sampled. Length also enters the sequence-mean gradient weighting; the reference holds those gradients fixed, but does not isolate that interaction. Neither ratio measures significance or beneficial learning.
 
 The learned and length residual gradients have cosine −0.0026, despite their similar alignment to binary advantages earlier. **How much credit changes and which completions receive it are separate properties.** The replay makes that separation measurable in the model.
 
@@ -190,11 +195,24 @@ Single-incorrect groups contribute zero. The formula follows from standard permu
 \mathbb E\|S^{\varsigma}-S\|^2=\mathbb E\|S^{\varsigma}\|^2+\|S\|^2.
 \]
 
+With two independent shuffles, the expected squared distance is twice the expected squared residual norm. Taking square roots *after* averaging gives 24.60% for learned versus shuffled and 24.11% for shuffled versus shuffled. These root mean squares use the exact reference. The table above reports sample medians.
+
 A zero expected vector gives zero expected dot product with a fixed direction, **not** zero expected cosine: the random norm remains in the denominator. The paper supplies the proof and a counterexample. The replay computes the reference from per-class gradient scatter; it does not need a full completion-gradient Gram matrix. [Estimator and numeric checks](evidence.html#replay).
 
 </details>
 
-## What actually trained {#trainability}
+## What happened in the original training run? {#result}
+
+| Training method | Mean completion accuracy |
+|---|---:|
+| Binary-reward GRPO | 74.88% |
+| Learned-distance shaping | 73.85% |
+
+I saw no detectable improvement. The difference was −1.03 percentage points, with a 95% paired bootstrap interval of [−4.35, +2.30]. This was one training seed per method. The interval reflects uncertainty across the 500 evaluation prompts alone.
+
+The original evaluation and later audit of the shaped model had similar mean accuracy (73.85% and 74.35%). Yet the original evaluation produced just 10 mixed groups, compared with 185 later. Only **5 versus 132** groups could distinguish failures. On 484 versus 274 problems, all eight samples gave the same parsed answer. Pass@8 moved from 74.6% to 90.6%. I don’t have the original completion tokens to explain the discrepancy. [Evaluation records](evidence.html#decode).
+
+### How the score was trained {#trainability}
 
 The learned head has its own interface to check. GRPO detaches advantages: they weight policy log-probabilities but do not send gradients back through the reward. The distance head therefore used a separate contrastive auxiliary. Correct anchors were pulled toward another correct solution and away from incorrect negatives, with detached latent inputs. Its exact objective is in the [methods notes](evidence.html#objective).
 
@@ -216,7 +234,28 @@ These show activity, not a verified update lifecycle or better benchmark perform
 
 </div>
 
-There is also an unresolved sample discrepancy. Original and fresh mean accuracy were close—73.85% and 74.35%—while pass@8 changed from 74.6% to 90.6%, and mixed groups from 10 to 185. The original record had one distinct parsed answer on 484 of 500 prompts. That shows little answer-level diversity; missing raw completions prevent checking token-level diversity or determining the cause. The audit describes the fresh sample.
+## Does the order help learning? {#learning}
+
+I wanted a case where I could change the assignment and measure success exactly. Imagine a four-bit lock. Only **1111** opens it. Both 1110 and 0000 fail. Should the model get more credit for 1110?
+
+I trained two policies from the same uniform distribution. One chooses each bit independently, so raising the probability of a 1 in the first position helps every word that starts with 1, holding the other bits fixed. The other gives each of the 16 words its own score. Raising the score of 1110 gives no special advantage to 1111.
+
+Each update used 16 sampled words. In groups with a mix of successes and failures, I subtracted one point per failed bit. I also shuffled the same penalties among failures or reversed their ranking. The binary control only rewarded 1111.
+
+| Reward rule | Four bit logits | 16 word logits |
+|---|---:|---:|
+| Binary | 54.57% | **88.37%** |
+| Fewer failed checks preferred | **67.54%** | 79.06% |
+| Shuffled penalties | 44.78% | 80.05% |
+| Reverse ranking | 6.69% | 79.92% |
+
+<p class="table-note">Probability of opening the lock after 50 updates, averaged over 256 paired seeds. All arms started at 6.25%. Compare rows within a column. <a href="evidence.html#four-bits">Protocol and uncertainty</a>.</p>
+
+With shared bits, ordering beat shuffling by **22.76 percentage points**. With a separate score for each word, it trailed by **0.99 points**. At the starting policy, I can calculate how much an infinitesimal push toward each failure helps 1111. Each additional correct bit helps in the first policy. All failures tie in the second. That first step leaves the small later difference unexplained.
+
+I repeated the comparison with smaller groups and with two other step sizes. The bit policy still benefited from ordering. At the largest step size the gap for the word policy shrank to 0.02 points. [Sensitivity checks](evidence.html#four-bits).
+
+The puzzle gives me the useful features by construction. I still don’t know whether being close to a correct solution in the maths model’s latent space picks out the parts of a wrong solution worth repeating.
 
 ## What I would check before another run {#next}
 
@@ -234,6 +273,6 @@ The [accompanying code](https://github.com/PritishSaha92/grpo-reward-shaping) co
 
 This applies as a design question to format rewards, length penalties, and judges supplying training rewards. The exact equations concern the stated group normalization; other pipelines need their own analysis. In direct RLAIF, a fixed language model supplies rewards during training ([Lee et al., 2024](https://arxiv.org/abs/2309.00267)). That judge needs no gradient from the policy update. If a scorer is learned, its supervision should serve the role it actually plays. Here, teaching separation between successes and failures did not directly supervise a useful ordering among failures.
 
-The next learning experiment would compare binary rewards, corrected learned shaping, shuffled learned shaping and fixed squared-Euclidean shaping with the same references and eligibility rule. Matched training seeds and independent task evaluation would test which assignment helps. Checkpoint and group-size studies would test how the opportunity changes during learning. Those experiments remain future work.
+For the maths model, I’d compare binary GRPO with a corrected distance head and a run that shuffles its penalties among failures. The shuffle holds the geometry fixed on the same solutions. Once the policies start sampling different solutions, I’d compare held-out accuracy and answer length across matched seeds and compute budgets.
 
-Predictive scores can be actionable. Predicting correctness alone does not tell us whether they assign useful credit. Before another training run, I would want to know which distinctions survive normalization and which completions receive that credit. The calculations here make those questions inspectable; testing whether the assignment improves reasoning is the next experiment.
+The surprise for me was how much the word “wrong” concealed. The verifier could tell me that 1110 failed. Whether it was worth learning from depended on what the policy could carry over to 1111.

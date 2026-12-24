@@ -38,6 +38,12 @@ The data inspector reconstructs rewards and advantages from derived records. It 
 
 Strict correct–incorrect reward-order reversal is impossible under nonnegative learned-distance penalties: correct reward is 1 and incorrect reward is at most 0. Breaking ties among incorrect solutions, changing an advantage's sign, and reversing cross-outcome reward order are different events.
 
+### Positive advantages on incorrect answers
+
+In a mixed group the mean shaped reward is \(p-\beta(1-p)\mu_0(d)\). Subtract this from the reward \(-\beta d_i\) of each failure. The sign is unchanged by division by a positive scale. At \(\beta=0.1\), 32 of 650 failures were above the mean across 16 prompts. Of these, 27 came from groups with one success and five from groups with two successes. The first set lacks a second correct reference. With distances fixed, only 63 of 185 groups could ever give a failure positive advantage as the coefficient increases.
+
+[Sign changes by prompt and sample](evidence/paper-v2/audit.json) also reports the coverage reconstruction and distances between permutations.
+
 ### What AUROC means here
 
 Pooled AUROC of negative diagnostic distance is 0.710796 on 1,460 scorable rollouts. Pair-weighted within-prompt AUROC is 0.618313, with interval [0.570760,0.666364], over 1,944 positive–negative pairs across 165 eligible prompts.
@@ -72,6 +78,8 @@ For learned penalties, the 32 sampled squared norms span 0.8994–1.1500 times t
 
 Length uses a different penalty multiset and therefore a different exact expectation. Its observed ratio does not establish beneficial alignment or statistical exceptionalness. Length also determines the denominator of each sequence-mean gradient. The exact reference conditions on those same gradients; the replay does not isolate the contribution of this coupling. Observed within-group residual-gradient norms were not retained, so an observed within/cross-prompt norm split cannot be recovered from the scalar scatter records.
 
+For scale, take all 496 unordered pairs of the 32 shuffled gradients. Divide each difference norm by the same full learned-gradient norm. Their median is 23.88%. The pairs reuse the draws. For independent uniform permutations, expected squared distance is twice the expected squared residual norm, since each residual has mean zero. This gives an exact root mean square of 24.11% versus 24.60% from the observed assignment to a shuffle. This calculation conditions on the same sampled completions throughout.
+
 ### What the estimator includes
 
 The estimator differentiates untempered logits, averages valid completion-token score gradients within each completion, and uses a common batch divisor of 1,480. It measures 392 LoRA tensors, containing 161,480,704 parameters. It excludes KL, head-loss gradients, historical policy ratios, clipping and optimizer state. No model update or fresh generation is performed.
@@ -98,6 +106,8 @@ Reconstructing outcomes gives 163 all-wrong, 1,570 mixed, and 267 all-correct gr
 
 The historical source audit found trainer-owned projection/metric heads in the optimizer but outside normal policy parameter clearing and clipping. Their auxiliary route was live; their update lifecycle was defective. This is why improving logged quantities are not called evidence of healthy optimization. The article does not assign a causal percentage of the task outcome to the defect.
 
+A group of 16 needs between one and fourteen correct completions to distinguish failures with the deployed rule. Multiplying the recorded binary reward by 16 recovers that count. In consecutive blocks of 500 updates, 436, 329, 305 and 291 groups qualified. This gives 1,361 opportunities in 2,000 groups. The corresponding counts in the original evaluation and later sample are 5 and 132 out of 500 groups of eight.
+
 The old plotting script also hard-coded greedy accuracies at steps 500, 1,000, and 2,000. Intermediate evaluation records were not independently verified for this release. That curve is therefore omitted rather than reconstructed from its plotting constants.
 
 ## Locked evaluation versus re-decode {#decode}
@@ -113,6 +123,24 @@ The old plotting script also hard-coded greedy accuracies at steps 500, 1,000, a
 
 Prompt identities are aligned, but the count and parsed-answer distributions differ. The locked artifact lacks raw completion text and token IDs. Therefore the comparison does not establish a raw-token/rollout diversity change. The recorded vLLM stacks differ, but that difference does not identify a cause. The post-hoc geometry remains a description of its own sample, not the locked evaluation or historical training.
 
+## The four-bit learning experiment {#four-bits}
+
+One word, 1111, succeeds. The first policy has four independent Bernoulli logits, one per bit. The other has a categorical distribution with one logit per word. Starting at zero logits, each arm samples 16 words with replacement per update and takes one gradient ascent step of size 0.25 on the mean log-probability weighted by detached advantages. The divisor is population SD plus 0.0001. No clipping, KL term or momentum enters the update.
+
+In mixed groups the ordered arm subtracts the number of failed checks on each wrong word. The reverse arm assigns the largest of those same penalties to words with the fewest mistakes, with random tie breaking. The shuffled arm uses a uniform permutation among failures. The binary arm rewards only success. Homogeneous groups give zero advantages. Shared sampling uniforms pair the arms within each seed, but sampled words can diverge after the first update.
+
+The main comparison is the difference in exact success probability after 50 steps. Over seeds 0–255, ordered minus shuffled was +22.76 percentage points for shared bits (95% paired Student interval [22.30, 23.22]) and −0.99 points for separate words ([−1.08, −0.89]). These intervals capture simulation variability. The task has no held-out inputs and no variable response length.
+
+After inspecting the primary results, I repeated the comparison on seeds 256–511. Each row changes one setting. These runs share seeds across rows. At eight words per group the total sample count is halved.
+
+| Group size | Step size | Ordered minus shuffled, bits (pp) | Ordered minus shuffled, words (pp) |
+|---|---:|---:|---:|
+| 8 | 0.25 | +20.89 | −0.53 |
+| 16 | 0.125 | +18.63 | −0.51 |
+| 16 | 0.5 | +6.34 | −0.02 |
+
+For a separate diagnostic, take each word exactly once at initialization. The slope of success along the update depends on the inner product of the success gradient with each word’s score gradient. For the bit policy that inner product is the number of ones minus two, divided by 32. For the word policy it is −1/256 on every failure. Appendix H derives both expressions. [Protocol](evidence/paper-v2/PROTOCOL.md) · [Per-seed results](evidence/paper-v2/learning.json).
+
 ## What can be reproduced {#reproduction}
 
 | Level | Release scope |
@@ -122,7 +150,8 @@ Prompt identities are aligned, but the count and parsed-answer distributions dif
 | Full replay arithmetic | CPU analysis of completed GPU outputs; all 185 mixed groups |
 | Model gradients | Completed fixed-checkpoint replay; reproducing requires model weights, stated runtime and GPU |
 | Original extraction and training | Not independently reproduced by rebuilding this website |
-| Corrected matched training | Future work; no completed multi-seed campaign claimed |
+| Four-bit training | Reproduced on CPU with 256 paired seeds per policy |
+| Corrected Qwen training | Future work; no completed multi-seed campaign claimed |
 
 [Download the final paper](assets/paper/grpo-reward-shaping.pdf), [complete scientific evidence](evidence/paper-v2/paper-evidence.zip), or [bibliography](evidence/paper-v2/paper-references.bib). The [public code repository](https://github.com/PritishSaha92/grpo-reward-shaping) is the research artifact; this website supplies the narrative and interactive illustrations.
 

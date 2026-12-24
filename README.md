@@ -1,4 +1,4 @@
-# Predictive Is Not Actionable
+# Which Wrong Answers Get Rewarded?
 
 An illustrated research note by Pritish Saha about reward shaping in GRPO: what a score predicts, what survives normalization, and which completions receive credit.
 
@@ -6,7 +6,7 @@ An illustrated research note by Pritish Saha about reward shaping in GRPO: what 
 
 The article accompanies **What Survives Group Normalization? A Credit-Assignment Audit of Reward Shaping in GRPO**. A four-completion calculator and a penalty-swap example explain the mathematics. The record inspectors let readers explore the saved advantages and the complete 185-group model-gradient replay.
 
-The examples are labelled as illustrations; the empirical plots use recorded results. The replay measures how assignments change gradients. Whether they improve learning remains an open question.
+The saved Qwen replay measures how reassigning penalties changes gradients. A separate CPU experiment compares learning under four reward rules on a four-bit task. It leaves the effect of the learned distance on mathematical reasoning open.
 
 ## Preview
 

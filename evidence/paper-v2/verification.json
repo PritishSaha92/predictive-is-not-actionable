@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "scope": "CPU verification of saved full-replay arithmetic and blog illustrations; no GPU rerun",
+  "scope": "Saved full replay, sign records, four-bit endpoints and blog illustrations. No GPU rerun.",
   "groups": 185,
   "completion_records": 1480,
   "draws_checked": 32,
@@ -13,6 +13,9 @@
     "conditional energy medians",
     "pooled geometry identities",
     "exhaustive permutation identity",
-    "actual JavaScript assignment fixture"
+    "actual JavaScript assignment fixture",
+    "32 sign changes",
+    "496 shuffle distances",
+    "four-bit endpoints in all four settings"
   ]
 }

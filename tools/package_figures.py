@@ -18,7 +18,7 @@ def main():
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{caption}
-\title{Predictive Is Not Actionable: Figure Collection}
+\title{Which Wrong Answers Get Rewarded?\\Figure Collection}
 \author{Pritish Saha}
 \date{Version 2.0}
 \begin{document}

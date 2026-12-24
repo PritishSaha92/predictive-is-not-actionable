@@ -1,6 +1,15 @@
 {
-  "version": "2.0",
+  "version": "2.6",
   "claims": [
+    {
+      "claim": "32 positive failure advantages, 27 outside the within-prompt AUROC sample. Median between shuffles 23.88%.",
+      "source": "audit.json"
+    },
+    {
+      "claim": "Four-bit success after 50 updates. Separate primary and sensitivity settings.",
+      "source": "learning.json",
+      "protocol": "PROTOCOL.md"
+    },
     {
       "claim": "Learned residual norm 17.48%; full-gradient cosine 0.9844 and change 17.59%",
       "source": "replay_summary.json",

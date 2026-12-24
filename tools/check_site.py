@@ -37,7 +37,9 @@ def check(root=ROOT):
             if tag.has_attr('srcset'):
                 for item in tag['srcset'].split(','): target(source, item.strip().split()[0])
         if name=='index':
-            assert len(soup.select('article > h2'))==8
+            assert [h['id'] for h in soup.select('article > h2')]==['reward','normalization','audit','assignment','replay','result','learning','next']
+            assert soup.select_one('#positive-group') and soup.select_one('[data-preset="above"]')
+            assert '79.58%' not in content.split('id="group-data"')[0]
             assert len(soup.select('article > figure'))==7
             assert not soup.select('.figure-downloads')
             assert not soup.select('a[href="companion.html"]')
