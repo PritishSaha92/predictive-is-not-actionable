@@ -64,6 +64,16 @@ def main():
             delta=np.array(data['endpoints']['ordered'])-data['endpoints']['shuffled']
             close(np.mean(delta),data['ordered_minus_shuffled'])
             assert f'{abs(100*np.mean(delta)):.2f}' in evidence
+            binary_delta=np.array(data['endpoints']['ordered'])-data['endpoints']['binary']
+            close(binary_delta.mean(),data['ordered_minus_binary'])
+            # Two-sided 95% Student interval, df=255. Avoid a SciPy dependency here.
+            width=1.96931056984919*binary_delta.std(ddof=1)/16
+            bounds=[binary_delta.mean()-width,binary_delta.mean()+width]
+            close(bounds,data['ordered_minus_binary_ci95'])
+            if setting is training:
+                for value in [binary_delta.mean(),*bounds]:
+                    assert f'{abs(value*100):.2f}' in evidence
+                assert f'{abs(binary_delta.mean()*100):.2f}' in article
     # Exhaustive finite permutation reference and exact toy UI arithmetic.
     W=np.array([2.,-1.,-1.]);h=np.array([[2.,1.],[-1.,0.],[-1.,3.]])
     samples=np.array([np.array(x)@h for x in itertools.permutations(W)])

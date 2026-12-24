@@ -39,7 +39,9 @@ A_i=\frac{R_i-\bar R}{\operatorname{sd}_{\rm pop}(R)+\epsilon}.
 
 Start with four solutions, \(R=[1,1,0,0]\), and temporarily set \(\epsilon=0\). Their advantages are \([1,1,-1,-1]\). Penalize the two failures equally, producing rewards \([1,1,-2,-2]\). Both the mean and standard deviation change. The normalized advantages are still \([1,1,-1,-1]\).
 
-Now make the penalties unequal: \([1,1,-1,-3]\). The advantages become \([3,3,-1,-5]/\sqrt{11}\). One failure receives less negative credit than the other. To reproduce the opening example, choose **Above the mean** below. As you increase the spread, the last answer’s penalty rises and the third answer’s penalty falls. Watch the third advantage cross zero.
+Now change the two penalties from 2 and 2 to 1 and 3. The total penalty stays the same. The rewards \([1,1,-1,-3]\) give advantages \([3,3,-1,-5]/\sqrt{11}\). Look at the **correct** answers. Their rewards are still 1, but their advantages have fallen from 1 to about 0.905. With ideal standardization the sum of squared advantages stays fixed, and some of it now goes toward distinguishing the two failures.
+
+To reproduce the opening example, choose **Above the mean** below. As you increase the spread, the last answer’s penalty rises and the third answer’s penalty falls. Watch the third advantage cross zero.
 
 <!-- FIGURE:normalization -->
 
@@ -251,9 +253,13 @@ Each update used 16 sampled words. In groups with a mix of successes and failure
 
 <p class="table-note">Probability of opening the lock after 50 updates, averaged over 256 paired seeds. All arms started at 6.25%. Compare rows within a column. <a href="evidence.html#four-bits">Protocol and uncertainty</a>.</p>
 
-With shared bits, ordering beat shuffling by **22.76 percentage points**. With a separate score for each word, it trailed by **0.99 points**. At the starting policy, I can calculate how much an infinitesimal push toward each failure helps 1111. Each additional correct bit helps in the first policy. All failures tie in the second. That first step leaves the small later difference unexplained.
+With shared bits, rewarding near misses beat shuffling by **22.76 percentage points**. How much did I gain over just rewarding 1111? **12.97 points.** The rest of the gap came from shuffling doing 9.79 points worse than binary rewards.
 
-I repeated the comparison with smaller groups and with two other step sizes. The bit policy still benefited from ordering. At the largest step size the gap for the word policy shrank to 0.02 points. [Sensitivity checks](evidence.html#four-bits).
+With a separate score for each word, ordering trailed shuffling by just 0.99 points. That small gap hides the bigger result. **Binary rewards won by 8.32 to 9.31 points** against all three ways of assigning penalties.
+
+The drop from 1 to 0.905 in the earlier example matters here. At the start, pushing up 1110 helps the shared bits that 1111 needs. With separate word scores, every failure has the same first-order effect on success. Giving less weight to the winning word then means a smaller initial push toward it. That explains the first step. It can’t tell us how far apart the policies will be after 50 updates.
+
+The size of the gap depends on the step size. When I doubled it from 0.25 to 0.5, ordered penalties trailed binary rewards by only 0.35 points with separate word scores. [Paired intervals and sensitivity checks](evidence.html#four-bits).
 
 The puzzle gives me the useful features by construction. I still don’t know whether being close to a correct solution in the maths model’s latent space picks out the parts of a wrong solution worth repeating.
 

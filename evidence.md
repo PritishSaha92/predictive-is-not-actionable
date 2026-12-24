@@ -129,7 +129,14 @@ One word, 1111, succeeds. The first policy has four independent Bernoulli logits
 
 In mixed groups the ordered arm subtracts the number of failed checks on each wrong word. The reverse arm assigns the largest of those same penalties to words with the fewest mistakes, with random tie breaking. The shuffled arm uses a uniform permutation among failures. The binary arm rewards only success. Homogeneous groups give zero advantages. Shared sampling uniforms pair the arms within each seed, but sampled words can diverge after the first update.
 
-The main comparison is the difference in exact success probability after 50 steps. Over seeds 0–255, ordered minus shuffled was +22.76 percentage points for shared bits (95% paired Student interval [22.30, 23.22]) and −0.99 points for separate words ([−1.08, −0.89]). These intervals capture simulation variability. The task has no held-out inputs and no variable response length.
+For each of the 256 seeds (0–255), I subtracted the control’s exact probability of success at step 50 from the ordered policy’s. Shuffling was the primary control. I added the comparison with binary rewards after inspecting the results. Both comparisons use the same runs.
+
+| Difference at step 50 | Shared bits (pp) | Separate words (pp) |
+|---|---:|---:|
+| Ordered minus shuffled | +22.76 [22.30, 23.22] | −0.99 [−1.08, −0.89] |
+| Ordered minus binary | +12.97 [12.67, 13.26] | −9.31 [−9.79, −8.83] |
+
+Entries are means in percentage points with unadjusted 95% paired Student intervals (255 degrees of freedom). The intervals measure variation across simulation seeds. The task has no held-out inputs and no variable response length.
 
 After inspecting the primary results, I repeated the comparison on seeds 256–511. Each row changes one setting. These runs share seeds across rows. At eight words per group the total sample count is halved.
 
@@ -139,7 +146,9 @@ After inspecting the primary results, I repeated the comparison on seeds 256–5
 | 16 | 0.125 | +18.63 | −0.51 |
 | 16 | 0.5 | +6.34 | −0.02 |
 
-For a separate diagnostic, take each word exactly once at initialization. The slope of success along the update depends on the inner product of the success gradient with each word’s score gradient. For the bit policy that inner product is the number of ones minus two, divided by 32. For the word policy it is −1/256 on every failure. Appendix H derives both expressions. [Protocol](evidence/paper-v2/PROTOCOL.md) · [Per-seed results](evidence/paper-v2/learning.json).
+At step size 0.5, ordered minus binary was +3.25 points with shared bits and −0.35 with separate words. The [per-seed file](evidence/paper-v2/learning.json) includes both contrasts for every setting.
+
+For a separate diagnostic, take each word once at initialization. The directional score measures the first-order effect on success of moving along a word’s log-probability gradient. For shared bits the score is the number of ones minus two, divided by 32. For separate words it is 15/256 for 1111 and −1/256 for every failure. The advantages sum to zero, so the success slope in this group is the winning advantage divided by 256. It falls from 0.01512 with binary rewards to 0.01003 under each shaped rule. Appendix H derives the slopes. [Protocol](evidence/paper-v2/PROTOCOL.md) · [Per-seed results](evidence/paper-v2/learning.json).
 
 ## What can be reproduced {#reproduction}
 
