@@ -1,16 +1,15 @@
 {
   "paper": "grpo-reward-shaping.pdf",
-  "sha256": "8b71a27c0781b84fcc346e696415fcbad2fc119d951ff6071f70673bed2a954b",
+  "sha256": "772cdf4591b9b551deb34feb171c2d3b3c8c8408a646d95abe8b1179571dc38c",
   "title": "What Survives Group Normalization? A Credit-Assignment Audit of Reward Shaping in GRPO",
   "authors": [
     "Pritish Saha",
     "Pawan Goyal"
   ],
-  "manuscript_date": "2026-12-24",
-  "snapshot_date": "2027-01-01",
   "status": "Author manuscript; no acceptance claim",
   "figure_sources": "Original paper SVG/PDF exports in figures; adapted blog sources in tools.",
   "pages": 17,
   "main_content_pages": 7,
-  "figure_count": 9
+  "figure_count": 9,
+  "citation_year": 2026
 }

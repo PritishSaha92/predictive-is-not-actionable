@@ -1,6 +1,6 @@
 # Validation
 
-The 24 December 2026 revision adds a sign-change example, a shortcut to the 16 affected prompt groups and a separate four-bit learning experiment. The dated manuscript and evidence archive accompany this version.
+The 24 December 2026 revision adds a sign-change example, a shortcut to the 16 affected prompt groups and a separate four-bit learning experiment. The release includes the manuscript and its supporting evidence archive.
 
 ## Scientific checks
 
@@ -39,7 +39,7 @@ Browser reports and screenshots live in `.preview/`; they are not needed by the 
 
 The release uses an explicit file allowlist and verifies every archived file against a SHA256 manifest. Research working folders, environment files, dependency installations, previews, operational logs and planning documents are excluded. The separate scientific archive was tested for ZIP integrity.
 
-The existing public blog and research repository returned HTTP 200 without authentication on 28 November 2026. The canonical URL and revision date are configured. This revised build remains local until the author pushes it; the original publication date is not invented.
+The existing public blog and research repository returned HTTP 200 without authentication on 28 November 2026. The date in the article byline tracks updates to the blog. The paper citation uses the year 2026.
 
 ## Scientific limits retained
 
