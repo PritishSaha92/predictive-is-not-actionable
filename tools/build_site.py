@@ -69,8 +69,8 @@ def template(body,title,aux=False):
         data='<script type="application/json" id="group-data">'+json.dumps(payload,allow_nan=False,separators=(',',':')).replace('<','\\u003c')+'</script>'
     if not aux: data+=revision.data(ROOT)
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{html.escape(CFG['description'])}"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(CFG['description'])}"><meta name="theme-color" content="#fffff8"><title>{html.escape(title)} · Pritish Saha</title>{canonical}<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/interactives.css"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/normalization.js" defer></script><script src="assets/group-inspector.js" defer></script><script src="assets/reader.js" defer></script><script src="assets/assignment.js" defer></script><script src="assets/replay-inspector.js" defer></script><script src="assets/walkthrough.js" defer></script></head><body class="{'auxiliary' if aux else ''}" id="top"><a class="skip" href="#article">Skip to article</a><header class="masthead"><a class="brand" href="{CFG['home']}">Pritish Saha</a><nav aria-label="Site navigation"><a href="{'index.html' if aux else 'assets/paper/grpo-reward-shaping.pdf'}">{'Article' if aux else 'Paper'}</a><a href="https://github.com/PritishSaha92/grpo-reward-shaping">Code</a></nav></header><main><div class="hero">{hero}<p class="subtitle">{html.escape(CFG['subtitle']) if not aux else 'Samples, calculations and experimental details.'}</p><p class="byline"><span>Pritish Saha · IIT Kharagpur</span><span>{date_label}</span></p></div>{contents}<div class="layout"><article class="article" id="article">{body}</article></div></main><footer><span>Pritish Saha</span><span><a href="evidence.html">Methods and data</a> · <a href="https://github.com/PritishSaha92/grpo-reward-shaping">Code</a> · <a href="#top">Back to top</a></span></footer>{data}</body></html>'''
-def acknowledgements():
-    return '<div class="acknowledgements"><h3>Acknowledgements</h3><p>This work began in my bachelor&#39;s thesis at IIT Kharagpur. I thank Prof. Pawan Goyal for supervising the thesis and for his guidance.</p></div>'
+def paper_credit():
+    return '<div class="paper-credit"><h3>Accompanying paper</h3><p>Pritish Saha and Pawan Goyal. <a href="assets/paper/grpo-reward-shaping.pdf">What Survives Group Normalization? A Credit-Assignment Audit of Reward Shaping in GRPO</a>.</p></div>'
 
 def references():
     source=(ROOT/'sources.md').read_text(encoding='utf-8')
@@ -83,7 +83,7 @@ def citation():
     citation_title=CFG['title']
     bib='@misc{saha'+year+'predictive,\n  author = {Saha, Pritish},\n  title = {'+citation_title.replace('GRPO','{GRPO}')+'},\n  year = {'+year+'},\n  howpublished = {Technical research note},\n'+('  url = {'+CFG['canonical_url']+'},\n' if pubdate else '')+'  note = {Version '+CFG['version']+('}' if pubdate else '; prepared November 2026}')+'\n}\n'
     (ROOT/'citation.bib').write_text(bib,encoding='utf-8')
-    return '<section class="citation" id="cite" aria-labelledby="citation-heading"><h3 id="citation-heading">Citation</h3><p class="small">Pritish Saha. <em>'+html.escape(citation_title)+'</em> '+year+'.</p><div class="citation-card"><div class="citation-toolbar"><span>BibTeX</span><button id="copy-citation" aria-label="Copy BibTeX citation">Copy</button></div><pre id="citation-text">'+html.escape(bib)+'</pre></div></section>'
+    return '<section class="citation" id="cite" aria-labelledby="citation-heading"><h3 id="citation-heading">Cite this article</h3><p class="small">Pritish Saha. <em>'+html.escape(citation_title)+'</em> '+year+'.</p><div class="citation-card"><div class="citation-toolbar"><span>BibTeX</span><button id="copy-citation" aria-label="Copy BibTeX citation">Copy</button></div><pre id="citation-text">'+html.escape(bib)+'</pre></div></section>'
 
 def main():
     source=(ROOT/'article.md').read_text(encoding='utf-8')
@@ -102,7 +102,7 @@ def main():
         marker='<!-- FIGURE:'+name+' -->'
         assert marker in source,marker
         source=source.replace(marker,f)
-    body=notes(md(source))+acknowledgements()+citation()+references()
+    body=notes(md(source))+paper_credit()+citation()+references()
     (ROOT/'index.html').write_text(template(body,CFG['title']),encoding='utf-8')
     text=(ROOT/'evidence.md').read_text(encoding='utf-8');text=re.sub(r'^# [^\n]+\n','',text,count=1)
     (ROOT/'evidence.html').write_text(template(notes(md(text)),'Methods and data',True),encoding='utf-8')

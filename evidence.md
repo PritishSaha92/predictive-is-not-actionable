@@ -162,7 +162,7 @@ For a separate diagnostic, take each word once at initialization. The directiona
 | Four-bit training | Reproduced on CPU with 256 paired seeds per policy |
 | Corrected Qwen training | Future work; no completed multi-seed campaign claimed |
 
-[Download the final paper](assets/paper/grpo-reward-shaping.pdf), [complete scientific evidence](evidence/paper-v2/paper-evidence.zip), or [bibliography](evidence/paper-v2/paper-references.bib). The [public code repository](https://github.com/PritishSaha92/grpo-reward-shaping) is the research artifact; this website supplies the narrative and interactive illustrations.
+Download the [paper by Pritish Saha and Pawan Goyal](assets/paper/grpo-reward-shaping.pdf), [complete scientific evidence](evidence/paper-v2/paper-evidence.zip), or [bibliography](evidence/paper-v2/paper-references.bib). The [public code repository](https://github.com/PritishSaha92/grpo-reward-shaping) is the research artifact; this website supplies the narrative and interactive illustrations.
 
 The original CPU verification report and original claim map describe the first audit snapshot, including its then-recorded-only replay. The version 2 verification and current claim map cover this revision. The original records remain unchanged. Website checks recompute arithmetic from saved outputs; they do not rerun a GPU experiment.
 

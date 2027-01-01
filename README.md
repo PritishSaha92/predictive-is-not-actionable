@@ -4,7 +4,7 @@ An illustrated research note by Pritish Saha about reward shaping in GRPO: what 
 
 [Read the article](https://pritishsaha92.github.io/predictive-is-not-actionable/) | [Paper](assets/paper/grpo-reward-shaping.pdf) | [Research code and results](https://github.com/PritishSaha92/grpo-reward-shaping) | [Methods and data](https://pritishsaha92.github.io/predictive-is-not-actionable/evidence.html)
 
-The article accompanies **What Survives Group Normalization? A Credit-Assignment Audit of Reward Shaping in GRPO**. A four-completion calculator and a penalty-swap example explain the mathematics. The record inspectors let readers explore the saved advantages and the complete 185-group model-gradient replay.
+The article accompanies **What Survives Group Normalization? A Credit-Assignment Audit of Reward Shaping in GRPO** by Pritish Saha and Pawan Goyal. A four-completion calculator and a penalty-swap example explain the mathematics. The record inspectors let readers explore the saved advantages and the complete 185-group model-gradient replay.
 
 The saved Qwen replay measures how reassigning penalties changes gradients. A separate CPU experiment compares learning under four reward rules on a four-bit task. It leaves the effect of the learned distance on mathematical reasoning open.
 
@@ -59,10 +59,10 @@ These checks recompute saved-record analyses, validate the mathematics and local
 
 Rebuilding the site does not rerun model training or GPU backpropagation. See [Methods and data](https://pritishsaha92.github.io/predictive-is-not-actionable/evidence.html) for sample definitions, reconstructed-prompt limitations and the original head-optimization issue. The research repository provides the [reproduction instructions](https://github.com/PritishSaha92/grpo-reward-shaping/blob/main/docs/REPRODUCING.md).
 
-## Citation and acknowledgments
+## Citation
 
 `citation.bib` contains the blog citation. For the research results, cite the accompanying paper using the entry in the [research repository](https://github.com/PritishSaha92/grpo-reward-shaping#citation).
 
-This work began in my bachelor's thesis at IIT Kharagpur. I thank Prof. Pawan Goyal for supervising the thesis and for his guidance.
+## License
 
 Original site, build and companion code is [MIT licensed](LICENSE). Article text and original figures are copyright 2026 Pritish Saha. See [third-party notices](THIRD_PARTY_NOTICES.md) for bundled fonts, libraries and research artifacts.

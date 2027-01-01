@@ -24,7 +24,7 @@ def main():
 \begin{document}
 \maketitle
 Vector figures accompanying the illustrated research note and the paper
-\emph{What Survives Group Normalization? A Credit-Assignment Audit of Reward Shaping in GRPO}.
+\emph{What Survives Group Normalization? A Credit-Assignment Audit of Reward Shaping in GRPO} by Pritish Saha and Pawan Goyal.
 These are illustrations or fixed-sample measurements as identified in each caption.
 '''
     for name,cap in FIGURES:

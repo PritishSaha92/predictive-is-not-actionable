@@ -26,9 +26,9 @@ body:not(.auxiliary) .subtitle{font-size:21px;line-height:1.6;margin:16px 0 22px
 .article .visual-takeaway{font:500 17px/1.7 var(--sans);color:var(--green);margin:0 0 32px}
 
 /* A compact closing section, with the citation visible and ready to copy. */
-.acknowledgements{border-top:1px solid var(--line);margin-top:52px;padding-top:24px}
-.article .acknowledgements h3,.article .citation h3,.article .references h2{font:600 19px/1.5 var(--sans);letter-spacing:0;margin:0 0 14px;padding:0;border:0}
-.acknowledgements p{font-size:16px;line-height:1.8;margin:0}
+.paper-credit{border-top:1px solid var(--line);margin-top:52px;padding-top:24px}
+.article .paper-credit h3,.article .citation h3,.article .references h2{font:600 19px/1.5 var(--sans);letter-spacing:0;margin:0 0 14px;padding:0;border:0}
+.paper-credit p{font-size:16px;line-height:1.8;margin:0}
 .citation{border:0;margin-top:34px;padding-top:0}
 .citation-card{border:1px solid var(--line);border-radius:5px;overflow:hidden;background:#f6f7f2}
 .citation-toolbar{display:flex;align-items:center;justify-content:space-between;padding:9px 15px;border-bottom:1px solid var(--line);font:12px/1.5 var(--sans);color:var(--muted)}
@@ -37,5 +37,5 @@ body:not(.auxiliary) .subtitle{font-size:21px;line-height:1.6;margin:16px 0 22px
 .references{margin-top:38px;padding-top:26px;border-top:1px solid var(--line);font:14px/1.8 var(--sans)}
 .references ul{padding-left:20px;margin:0}
 .references li{margin-bottom:16px}
-@media(max-width:600px){body:not(.auxiliary) .hero{padding-top:30px;margin-bottom:26px}body:not(.auxiliary) .hero h1{font-size:clamp(27px,8.2vw,38px);line-height:1.16}body:not(.auxiliary) .subtitle{font-size:18px;margin:14px 0 20px}.byline{display:block;font-size:12px}.byline span{display:block}.byline span+span{margin-top:5px}.article .visual-takeaway{font-size:16px}.citation pre{padding:14px;font-size:11px}.acknowledgements{margin-top:38px}.references{font-size:13px}}
-@media print{body:not(.auxiliary) .hero{padding-top:0}body:not(.auxiliary) .hero h1{font-size:32pt}body:not(.auxiliary) .subtitle{font-size:16pt}.article .visual-takeaway{font-size:10pt}.citation-card{background:white}.references{font-size:9pt}.acknowledgements p{font-size:10pt}}
+@media(max-width:600px){body:not(.auxiliary) .hero{padding-top:30px;margin-bottom:26px}body:not(.auxiliary) .hero h1{font-size:clamp(27px,8.2vw,38px);line-height:1.16}body:not(.auxiliary) .subtitle{font-size:18px;margin:14px 0 20px}.byline{display:block;font-size:12px}.byline span{display:block}.byline span+span{margin-top:5px}.article .visual-takeaway{font-size:16px}.citation pre{padding:14px;font-size:11px}.paper-credit{margin-top:38px}.references{font-size:13px}}
+@media print{body:not(.auxiliary) .hero{padding-top:0}body:not(.auxiliary) .hero h1{font-size:32pt}body:not(.auxiliary) .subtitle{font-size:16pt}.article .visual-takeaway{font-size:10pt}.citation-card{background:white}.references{font-size:9pt}.paper-credit p{font-size:10pt}}

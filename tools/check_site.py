@@ -46,6 +46,10 @@ def check(root=ROOT):
             assert 'anonymous.4open.science' not in content
             assert not soup.select_one('.resources')
             assert soup.select_one('#references')
+            paper_credit = soup.select_one('.paper-credit')
+            assert paper_credit and 'Pritish Saha and Pawan Goyal' in paper_credit.get_text()
+            assert paper_credit.select_one('a[href="assets/paper/grpo-reward-shaping.pdf"]')
+            assert 'Saha and Goyal (2026)' in soup.select_one('#references').get_text()
             assert not soup.select('a[href="sources.html"], a[href="citation.bib"], a[href="article.md"]')
             assert 'Visual and editorial references' not in content and 'Reusable figures' not in content
             assert soup.select_one('#cite .citation-card #citation-text')
